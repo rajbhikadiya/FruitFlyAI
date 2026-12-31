@@ -1,0 +1,17 @@
+[project]
+name = "therealfly"
+version = "0.0.1"
+description = "The measured Drosophila male CNS connectome driving a MuJoCo fly body with no written controller"
+license = {file = "LICENSE"}
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "pyarrow", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# The body. dm_control has no Python 3.14 wheels (labmaze, dm-tree), so this
+# extra is installed into a uv-made 3.12 venv; see body/NOTES.md, Install.
+body = ["mujoco", "dm_control", "pillow", "flybody @ git+https://github.com/TuragaLab/flybody.git"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

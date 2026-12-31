@@ -1,0 +1,54 @@
+# Python & virtual environments
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & environment config (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Editor, IDE & OS files
+.vs/
+.vscode/
+.idea/
+*.log
+*.pid
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Transient live RL status written every training step
+therealfly/build/rl/live_training_status.json
+
+# Unity generated caches and build artifacts
+unity_fly_viz/[Ll]ibrary/
+unity_fly_viz/[Tt]emp/
+unity_fly_viz/[Oo]bj/
+unity_fly_viz/[Bb]uild/
+unity_fly_viz/[Bb]uilds/
+unity_fly_viz/[Ll]ogs/
+unity_fly_viz/[Uu]ser[Ss]ettings/
+unity_fly_viz/[Mm]emory[Cc]aptures/
+unity_fly_viz/[Rr]ecordings/
+unity_fly_viz/[Pp]rofiler[Cc]aptures/
+unity_fly_viz/*.csproj
+unity_fly_viz/*.unityproj
+unity_fly_viz/*.sln
+unity_fly_viz/*.suo
+unity_fly_viz/*.user
+unity_fly_viz/*.userprefs
+unity_fly_viz/*.pidb
+unity_fly_viz/*.booproj
+unity_fly_viz/*.svd
+unity_fly_viz/*.pdb
+unity_fly_viz/*.mdb
+unity_fly_viz/*.opendb
+unity_fly_viz/*.VC.db

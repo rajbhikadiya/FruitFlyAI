@@ -1,0 +1,4304 @@
+{
+ "stage": "body (prelude to stage 2)",
+ "provenance": {
+  "flybody": {
+   "url": "https://github.com/TuragaLab/flybody.git",
+   "commit_id": "d015e9bfe441bd90ae431bac24c55cb74bdbce26"
+  },
+  "mujoco": "3.13.0",
+  "fruitfly_xml_md5": "b599d77b6d122acb231ed0918ea05e05",
+  "floor_xml_md5": "e9d03d80a945b11d44ef9ab449106cfb"
+ },
+ "conventions": {
+  "MEASURED": "every field except those under 'chosen' is read from the compiled mujoco.MjModel of floor.xml",
+  "CHOSEN": "chosen.connectome_joint maps a body segment to the stage-0 joint vocabulary (LEG_MUSCLES); femur = coxa-trochanter because the model has no trochanter body; claw adhesion = long tendon",
+  "leg_name": "<segment>[_<dof>]_<T1|T2|T3>_<left|right>; no dof means the extend axis"
+ },
+ "counts": {
+  "nbody": 68,
+  "njnt": 103,
+  "nq": 109,
+  "nv": 108,
+  "nu": 78,
+  "na": 0,
+  "nsensor": 15,
+  "ntendon": 8,
+  "ngeom": 160,
+  "ncam": 9,
+  "nkey": 1,
+  "timestep_s": 0.0001,
+  "gravity_cm_s2": 981.0,
+  "fly_mass_g": 0.0009846214691323193,
+  "fly_weight_dyn": 0.9659136612188053,
+  "units": "MuJoCo model in cm, g, s: gravity -981 cm/s^2, torques in dyn*cm, angles in rad"
+ },
+ "summary": {
+  "leg_joints": 66,
+  "leg_joint_actuators": 48,
+  "leg_joint_actuators_per_leg": {
+   "T1_left": 8,
+   "T1_right": 8,
+   "T2_left": 8,
+   "T2_right": 8,
+   "T3_left": 8,
+   "T3_right": 8
+  },
+  "claw_adhesion_actuators": 6,
+  "non_leg_actuators": 24,
+  "muscle_actuators": 0,
+  "leg_body_chain_T1_left": [
+   "coxa_T1_left",
+   "femur_T1_left",
+   "tibia_T1_left",
+   "tarsus_T1_left",
+   "tarsus2_T1_left",
+   "tarsus3_T1_left",
+   "tarsus4_T1_left",
+   "claw_T1_left"
+  ],
+  "cameras": [
+   "track1",
+   "track2",
+   "track3",
+   "back",
+   "side",
+   "bottom",
+   "hero",
+   "eye_right",
+   "eye_left"
+  ]
+ },
+ "leg_actuators": [
+  {
+   "name": "coxa_abduct_T1_left",
+   "index": 22,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     0.7
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    0.7
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T1_left",
+   "index": 23,
+   "transmission": "joint",
+   "joint": "coxa_twist_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.8,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.8,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T1_left",
+   "index": 24,
+   "transmission": "joint",
+   "joint": "coxa_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.2,
+     1.7
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.0584,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.2,
+    1.7
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T1_left",
+   "index": 25,
+   "transmission": "joint",
+   "joint": "femur_twist_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T1_left",
+   "index": 26,
+   "transmission": "joint",
+   "joint": "femur_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     2.0
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.142,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    2.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T1_left",
+   "index": 27,
+   "transmission": "joint",
+   "joint": "tibia_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -1.29,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T1_left",
+   "index": 28,
+   "transmission": "joint",
+   "joint": "tarsus_T1_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.7,
+     1.2
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.242,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T1_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.7,
+    1.2
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T1_left",
+   "index": 29,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T1_left",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T1_left",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T1_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T1_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T1_left",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  },
+  {
+   "name": "coxa_abduct_T1_right",
+   "index": 30,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     0.7
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    0.7
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T1_right",
+   "index": 31,
+   "transmission": "joint",
+   "joint": "coxa_twist_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.8,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.8,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T1_right",
+   "index": 32,
+   "transmission": "joint",
+   "joint": "coxa_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.2,
+     1.7
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.0584,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.2,
+    1.7
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T1_right",
+   "index": 33,
+   "transmission": "joint",
+   "joint": "femur_twist_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T1_right",
+   "index": 34,
+   "transmission": "joint",
+   "joint": "femur_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     2.0
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.142,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    2.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T1_right",
+   "index": 35,
+   "transmission": "joint",
+   "joint": "tibia_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -1.29,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T1_right",
+   "index": 36,
+   "transmission": "joint",
+   "joint": "tarsus_T1_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.7,
+     1.2
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.242,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T1_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.7,
+    1.2
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T1_right",
+   "index": 37,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T1_right",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T1_right",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T1_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T1_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T1_right",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  },
+  {
+   "name": "coxa_abduct_T2_left",
+   "index": 38,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.5,
+     0.3
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": -0.292,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.5,
+    0.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T2_left",
+   "index": 39,
+   "transmission": "joint",
+   "joint": "coxa_twist_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.75,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": -0.742,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.75,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T2_left",
+   "index": 40,
+   "transmission": "joint",
+   "joint": "coxa_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.2,
+     0.9
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.408,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.2,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T2_left",
+   "index": 41,
+   "transmission": "joint",
+   "joint": "femur_twist_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.608,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T2_left",
+   "index": 42,
+   "transmission": "joint",
+   "joint": "femur_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     2.0
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.208,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    2.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T2_left",
+   "index": 43,
+   "transmission": "joint",
+   "joint": "tibia_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -1.34,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T2_left",
+   "index": 44,
+   "transmission": "joint",
+   "joint": "tarsus_T2_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.8
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.608,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T2_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T2_left",
+   "index": 45,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T2_left",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T2_left",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T2_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T2_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T2_left",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  },
+  {
+   "name": "coxa_abduct_T2_right",
+   "index": 46,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.5,
+     0.3
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": -0.292,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.5,
+    0.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T2_right",
+   "index": 47,
+   "transmission": "joint",
+   "joint": "coxa_twist_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.75,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": -0.742,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.75,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T2_right",
+   "index": 48,
+   "transmission": "joint",
+   "joint": "coxa_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.2,
+     0.9
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.408,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.2,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T2_right",
+   "index": 49,
+   "transmission": "joint",
+   "joint": "femur_twist_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.608,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T2_right",
+   "index": 50,
+   "transmission": "joint",
+   "joint": "femur_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     2.0
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.208,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    2.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T2_right",
+   "index": 51,
+   "transmission": "joint",
+   "joint": "tibia_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -1.34,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T2_right",
+   "index": 52,
+   "transmission": "joint",
+   "joint": "tarsus_T2_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.8
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.608,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T2_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T2_right",
+   "index": 53,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T2_right",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T2_right",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T2_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T2_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T2_right",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  },
+  {
+   "name": "coxa_abduct_T3_left",
+   "index": 54,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.9,
+     0.25
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.25
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T3_left",
+   "index": 55,
+   "transmission": "joint",
+   "joint": "coxa_twist_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.00841,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T3_left",
+   "index": 56,
+   "transmission": "joint",
+   "joint": "coxa_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.3,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.158,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.3,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T3_left",
+   "index": 57,
+   "transmission": "joint",
+   "joint": "femur_twist_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.558,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T3_left",
+   "index": 58,
+   "transmission": "joint",
+   "joint": "femur_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.7,
+     1.5
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.258,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.7,
+    1.5
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T3_left",
+   "index": 59,
+   "transmission": "joint",
+   "joint": "tibia_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.292,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T3_left",
+   "index": 60,
+   "transmission": "joint",
+   "joint": "tarsus_T3_left",
+   "joint_facts": {
+    "range_rad": [
+     -0.8,
+     1.2
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.258,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T3_left"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.8,
+    1.2
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T3_left",
+   "index": 61,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T3_left",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T3_left",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T3_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T3_left",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T3_left",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  },
+  {
+   "name": "coxa_abduct_T3_right",
+   "index": 62,
+   "transmission": "joint",
+   "joint": "coxa_abduct_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.9,
+     0.25
+    ],
+    "axis_in_body": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "springref_rad": 0.0,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.25
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_twist_T3_right",
+   "index": 63,
+   "transmission": "joint",
+   "joint": "coxa_twist_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.15,
+     0.8
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.00841,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.15,
+    0.8
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "coxa_T3_right",
+   "index": 64,
+   "transmission": "joint",
+   "joint": "coxa_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.3,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.158,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "coxa_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.3,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "thorax-coxa"
+   }
+  },
+  {
+   "name": "femur_twist_T3_right",
+   "index": 65,
+   "transmission": "joint",
+   "joint": "femur_twist_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.0,
+     1.0
+    ],
+    "axis_in_body": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "springref_rad": 0.558,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "femur_T3_right",
+   "index": 66,
+   "transmission": "joint",
+   "joint": "femur_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.7,
+     1.5
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.258,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "femur_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.7,
+    1.5
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.8,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.8 * (ctrl - q)",
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "coxa-trochanter"
+   }
+  },
+  {
+   "name": "tibia_T3_right",
+   "index": 67,
+   "transmission": "joint",
+   "joint": "tibia_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -1.35,
+     1.3
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": -0.292,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.004,
+    "body": "tibia_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -1.35,
+    1.3
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "femur-tibia"
+   }
+  },
+  {
+   "name": "tarsus_T3_right",
+   "index": 68,
+   "transmission": "joint",
+   "joint": "tarsus_T3_right",
+   "joint_facts": {
+    "range_rad": [
+     -0.8,
+     1.2
+    ],
+    "axis_in_body": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "springref_rad": 0.258,
+    "qpos0_rad": 0.0,
+    "stiffness": 0.01,
+    "damping": 0.01,
+    "body": "tarsus_T3_right"
+   },
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.8,
+    1.2
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "tibia-tarsus"
+   }
+  },
+  {
+   "name": "tarsus2_T3_right",
+   "index": 69,
+   "transmission": "tendon",
+   "tendon": "tarsus2_T3_right",
+   "tendon_joints": [
+    {
+     "joint": "tarsus2_T3_right",
+     "coef": 1.0
+    },
+    {
+     "joint": "tarsus3_T3_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus4_T3_right",
+     "coef": 0.5
+    },
+    {
+     "joint": "tarsus5_T3_right",
+     "coef": 0.5
+    }
+   ],
+   "ctrllimited": true,
+   "ctrlrange": [
+    -0.9,
+    0.9
+   ],
+   "forcelimited": false,
+   "forcerange": [
+    0.0,
+    0.0
+   ],
+   "gaintype": "fixed",
+   "gainprm0": 0.4,
+   "biastype": "affine",
+   "biasprm": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "dyntype": "none",
+   "dynprm0": 1.0,
+   "law": "position servo: force = 0.4 * (ctrl - q)",
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "chosen": {
+    "connectome_joint": "none"
+   }
+  }
+ ],
+ "claw_adhesion": [
+  {
+   "name": "adhere_claw_T1_left",
+   "index": 72,
+   "leg": "T1",
+   "side": "left",
+   "body": "claw_T1_left",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  },
+  {
+   "name": "adhere_claw_T1_right",
+   "index": 73,
+   "leg": "T1",
+   "side": "right",
+   "body": "claw_T1_right",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  },
+  {
+   "name": "adhere_claw_T2_left",
+   "index": 74,
+   "leg": "T2",
+   "side": "left",
+   "body": "claw_T2_left",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  },
+  {
+   "name": "adhere_claw_T2_right",
+   "index": 75,
+   "leg": "T2",
+   "side": "right",
+   "body": "claw_T2_right",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  },
+  {
+   "name": "adhere_claw_T3_left",
+   "index": 76,
+   "leg": "T3",
+   "side": "left",
+   "body": "claw_T3_left",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  },
+  {
+   "name": "adhere_claw_T3_right",
+   "index": 77,
+   "leg": "T3",
+   "side": "right",
+   "body": "claw_T3_right",
+   "ctrlrange": [
+    0.0,
+    1.0
+   ],
+   "gainprm0": 0.985,
+   "chosen": {
+    "connectome_joint": "pretarsus (long tendon)"
+   }
+  }
+ ],
+ "leg_joints": [
+  {
+   "name": "coxa_abduct_T1_left",
+   "index": 37,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -1.0,
+    0.7
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_left"
+  },
+  {
+   "name": "coxa_twist_T1_left",
+   "index": 38,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.8,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_left"
+  },
+  {
+   "name": "coxa_T1_left",
+   "index": 39,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.2,
+    1.7
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0584,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_left"
+  },
+  {
+   "name": "femur_twist_T1_left",
+   "index": 40,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T1_left"
+  },
+  {
+   "name": "femur_T1_left",
+   "index": 41,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.15,
+    2.0
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.142,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T1_left"
+  },
+  {
+   "name": "tibia_T1_left",
+   "index": 42,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -1.29,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T1_left"
+  },
+  {
+   "name": "tarsus_T1_left",
+   "index": 43,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.7,
+    1.2
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.242,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T1_left"
+  },
+  {
+   "name": "tarsus2_T1_left",
+   "index": 44,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T1_left"
+  },
+  {
+   "name": "tarsus3_T1_left",
+   "index": 45,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T1_left"
+  },
+  {
+   "name": "tarsus4_T1_left",
+   "index": 46,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T1_left"
+  },
+  {
+   "name": "tarsus5_T1_left",
+   "index": 47,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T1_left"
+  },
+  {
+   "name": "coxa_abduct_T1_right",
+   "index": 48,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -1.0,
+    0.7
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_right"
+  },
+  {
+   "name": "coxa_twist_T1_right",
+   "index": 49,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.8,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_right"
+  },
+  {
+   "name": "coxa_T1_right",
+   "index": 50,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.2,
+    1.7
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0584,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T1_right"
+  },
+  {
+   "name": "femur_twist_T1_right",
+   "index": 51,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T1_right"
+  },
+  {
+   "name": "femur_T1_right",
+   "index": 52,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.15,
+    2.0
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.142,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T1_right"
+  },
+  {
+   "name": "tibia_T1_right",
+   "index": 53,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -1.29,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T1_right"
+  },
+  {
+   "name": "tarsus_T1_right",
+   "index": 54,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.7,
+    1.2
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.242,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T1_right"
+  },
+  {
+   "name": "tarsus2_T1_right",
+   "index": 55,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T1_right"
+  },
+  {
+   "name": "tarsus3_T1_right",
+   "index": 56,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T1_right"
+  },
+  {
+   "name": "tarsus4_T1_right",
+   "index": 57,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T1_right"
+  },
+  {
+   "name": "tarsus5_T1_right",
+   "index": 58,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T1",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T1_right"
+  },
+  {
+   "name": "coxa_abduct_T2_left",
+   "index": 59,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.5,
+    0.3
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": -0.292,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_left"
+  },
+  {
+   "name": "coxa_twist_T2_left",
+   "index": 60,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.75,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": -0.742,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_left"
+  },
+  {
+   "name": "coxa_T2_left",
+   "index": 61,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.2,
+    0.9
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.408,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_left"
+  },
+  {
+   "name": "femur_twist_T2_left",
+   "index": 62,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.608,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T2_left"
+  },
+  {
+   "name": "femur_T2_left",
+   "index": 63,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.15,
+    2.0
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.208,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T2_left"
+  },
+  {
+   "name": "tibia_T2_left",
+   "index": 64,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -1.34,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T2_left"
+  },
+  {
+   "name": "tarsus_T2_left",
+   "index": 65,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -1.0,
+    1.8
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.608,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T2_left"
+  },
+  {
+   "name": "tarsus2_T2_left",
+   "index": 66,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T2_left"
+  },
+  {
+   "name": "tarsus3_T2_left",
+   "index": 67,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T2_left"
+  },
+  {
+   "name": "tarsus4_T2_left",
+   "index": 68,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T2_left"
+  },
+  {
+   "name": "tarsus5_T2_left",
+   "index": 69,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T2_left"
+  },
+  {
+   "name": "coxa_abduct_T2_right",
+   "index": 70,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.5,
+    0.3
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": -0.292,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_right"
+  },
+  {
+   "name": "coxa_twist_T2_right",
+   "index": 71,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.75,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": -0.742,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_right"
+  },
+  {
+   "name": "coxa_T2_right",
+   "index": 72,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.2,
+    0.9
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.408,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T2_right"
+  },
+  {
+   "name": "femur_twist_T2_right",
+   "index": 73,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.608,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T2_right"
+  },
+  {
+   "name": "femur_T2_right",
+   "index": 74,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.15,
+    2.0
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.208,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T2_right"
+  },
+  {
+   "name": "tibia_T2_right",
+   "index": 75,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -1.34,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T2_right"
+  },
+  {
+   "name": "tarsus_T2_right",
+   "index": 76,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -1.0,
+    1.8
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.608,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T2_right"
+  },
+  {
+   "name": "tarsus2_T2_right",
+   "index": 77,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T2_right"
+  },
+  {
+   "name": "tarsus3_T2_right",
+   "index": 78,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T2_right"
+  },
+  {
+   "name": "tarsus4_T2_right",
+   "index": 79,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T2_right"
+  },
+  {
+   "name": "tarsus5_T2_right",
+   "index": 80,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T2",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T2_right"
+  },
+  {
+   "name": "coxa_abduct_T3_left",
+   "index": 81,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.9,
+    0.25
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_left"
+  },
+  {
+   "name": "coxa_twist_T3_left",
+   "index": 82,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.15,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.00841,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_left"
+  },
+  {
+   "name": "coxa_T3_left",
+   "index": 83,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.3,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.158,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_left"
+  },
+  {
+   "name": "femur_twist_T3_left",
+   "index": 84,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.558,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T3_left"
+  },
+  {
+   "name": "femur_T3_left",
+   "index": 85,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.7,
+    1.5
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.258,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T3_left"
+  },
+  {
+   "name": "tibia_T3_left",
+   "index": 86,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.292,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T3_left"
+  },
+  {
+   "name": "tarsus_T3_left",
+   "index": 87,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.8,
+    1.2
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.258,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T3_left"
+  },
+  {
+   "name": "tarsus2_T3_left",
+   "index": 88,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T3_left"
+  },
+  {
+   "name": "tarsus3_T3_left",
+   "index": 89,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T3_left"
+  },
+  {
+   "name": "tarsus4_T3_left",
+   "index": 90,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T3_left"
+  },
+  {
+   "name": "tarsus5_T3_left",
+   "index": 91,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "left",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T3_left"
+  },
+  {
+   "name": "coxa_abduct_T3_right",
+   "index": 92,
+   "segment": "coxa",
+   "dof": "abduct",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.9,
+    0.25
+   ],
+   "axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_right"
+  },
+  {
+   "name": "coxa_twist_T3_right",
+   "index": 93,
+   "segment": "coxa",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.15,
+    0.8
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.00841,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_right"
+  },
+  {
+   "name": "coxa_T3_right",
+   "index": 94,
+   "segment": "coxa",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.3,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.158,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "coxa_T3_right"
+  },
+  {
+   "name": "femur_twist_T3_right",
+   "index": 95,
+   "segment": "femur",
+   "dof": "twist",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -1.0,
+    1.0
+   ],
+   "axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "springref_rad": 0.558,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T3_right"
+  },
+  {
+   "name": "femur_T3_right",
+   "index": 96,
+   "segment": "femur",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.7,
+    1.5
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.258,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "femur_T3_right"
+  },
+  {
+   "name": "tibia_T3_right",
+   "index": 97,
+   "segment": "tibia",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -1.35,
+    1.3
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": -0.292,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.004,
+   "body": "tibia_T3_right"
+  },
+  {
+   "name": "tarsus_T3_right",
+   "index": 98,
+   "segment": "tarsus",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.8,
+    1.2
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.258,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.01,
+   "damping": 0.01,
+   "body": "tarsus_T3_right"
+  },
+  {
+   "name": "tarsus2_T3_right",
+   "index": 99,
+   "segment": "tarsus2",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus2_T3_right"
+  },
+  {
+   "name": "tarsus3_T3_right",
+   "index": 100,
+   "segment": "tarsus3",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus3_T3_right"
+  },
+  {
+   "name": "tarsus4_T3_right",
+   "index": 101,
+   "segment": "tarsus4",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "tarsus4_T3_right"
+  },
+  {
+   "name": "tarsus5_T3_right",
+   "index": 102,
+   "segment": "tarsus5",
+   "dof": "extend",
+   "leg": "T3",
+   "side": "right",
+   "range_rad": [
+    -0.36,
+    0.36
+   ],
+   "axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "springref_rad": 0.0,
+   "qpos0_rad": 0.0,
+   "stiffness": 0.1,
+   "damping": 0.002,
+   "body": "claw_T3_right"
+  }
+ ],
+ "sensors": [
+  {
+   "name": "accelerometer",
+   "type": "accelerometer",
+   "dim": 3,
+   "site": "thorax"
+  },
+  {
+   "name": "gyro",
+   "type": "gyro",
+   "dim": 3,
+   "site": "thorax"
+  },
+  {
+   "name": "velocimeter",
+   "type": "velocimeter",
+   "dim": 3,
+   "site": "thorax"
+  },
+  {
+   "name": "force_tarsus_T1_left",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T1_left"
+  },
+  {
+   "name": "force_tarsus_T1_right",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T1_right"
+  },
+  {
+   "name": "force_tarsus_T2_left",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T2_left"
+  },
+  {
+   "name": "force_tarsus_T2_right",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T2_right"
+  },
+  {
+   "name": "force_tarsus_T3_left",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T3_left"
+  },
+  {
+   "name": "force_tarsus_T3_right",
+   "type": "force",
+   "dim": 3,
+   "site": "tarsus_T3_right"
+  },
+  {
+   "name": "touch_claw_T1_left",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T1_left"
+  },
+  {
+   "name": "touch_claw_T1_right",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T1_right"
+  },
+  {
+   "name": "touch_claw_T2_left",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T2_left"
+  },
+  {
+   "name": "touch_claw_T2_right",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T2_right"
+  },
+  {
+   "name": "touch_claw_T3_left",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T3_left"
+  },
+  {
+   "name": "touch_claw_T3_right",
+   "type": "touch",
+   "dim": 1,
+   "site": "claw_T3_right"
+  }
+ ],
+ "proprioception": {
+  "joint_angles_rad": {
+   "source": "data.qpos[jnt_qposadr]",
+   "n_leg_joints": 66
+  },
+  "joint_velocities_rad_s": {
+   "source": "data.qvel[jnt_dofadr]",
+   "n_leg_joints": 66
+  },
+  "joint_torques_dyn_cm": {
+   "source": "data.actuator_force / data.qfrc_actuator",
+   "n_leg_actuators": 48
+  },
+  "claw_touch_dyn": [
+   "touch_claw_T1_left",
+   "touch_claw_T1_right",
+   "touch_claw_T2_left",
+   "touch_claw_T2_right",
+   "touch_claw_T3_left",
+   "touch_claw_T3_right"
+  ],
+  "tarsus_force_dyn": [
+   "force_tarsus_T1_left",
+   "force_tarsus_T1_right",
+   "force_tarsus_T2_left",
+   "force_tarsus_T2_right",
+   "force_tarsus_T3_left",
+   "force_tarsus_T3_right"
+  ],
+  "thorax_imu": [
+   "accelerometer",
+   "gyro",
+   "velocimeter"
+  ],
+  "contacts": {
+   "source": "data.contact (geom pairs, mj_contactForce)",
+   "note": "claw geoms tarsal_claw_T*_*_collision vs floor"
+  }
+ },
+ "standing_pose": {
+  "pose": "keyframe 0 (== qpos0), wings at qpos_spring, mj_forward only",
+  "floor_z_cm": -0.132,
+  "thorax_height_above_floor_cm": 0.132,
+  "ncon": 6,
+  "contacts": [
+   {
+    "geom1": "floor",
+    "geom2": "tarsal_claw_T1_left_collision",
+    "dist_cm": 0.000988036328365602
+   },
+   {
+    "geom1": "floor",
+    "geom2": "tarsal_claw_T2_left_collision",
+    "dist_cm": 0.00011847183845081939
+   },
+   {
+    "geom1": "floor",
+    "geom2": "tarsal_claw_T2_right_collision",
+    "dist_cm": 9.129214603212539e-05
+   },
+   {
+    "geom1": "floor",
+    "geom2": "tarsal_claw_T3_left_collision",
+    "dist_cm": -0.00037077639112552516
+   },
+   {
+    "geom1": "floor",
+    "geom2": "tarsal_claw_T3_right_collision",
+    "dist_cm": -0.0002612513734302918
+   },
+   {
+    "geom1": "labrum_left_lower_collision",
+    "geom2": "labrum_right_lower_collision",
+    "dist_cm": 5.106184495338377e-05
+   }
+  ],
+  "claws_on_floor": [
+   "tarsal_claw_T1_left_collision",
+   "tarsal_claw_T2_left_collision",
+   "tarsal_claw_T2_right_collision",
+   "tarsal_claw_T3_left_collision",
+   "tarsal_claw_T3_right_collision"
+  ],
+  "claw_lowest_point_above_floor_cm": {
+   "tarsal_claw_T1_left_collision": 0.0009880363283656102,
+   "tarsal_claw_T1_right_collision": 0.0012084569288078328,
+   "tarsal_claw_T2_left_collision": 0.00011847183845081766,
+   "tarsal_claw_T2_right_collision": 9.129214603212366e-05,
+   "tarsal_claw_T3_left_collision": -0.00037077639112553795,
+   "tarsal_claw_T3_right_collision": -0.0002612513734303046
+  }
+ },
+ "flybody_walker": {
+  "walk_control_timestep_s": 0.002,
+  "walk_physics_timestep_s": 0.0002,
+  "action_class_order": [
+   "adhesion",
+   "head",
+   "mouth",
+   "antennae",
+   "wings",
+   "abdomen",
+   "legs",
+   "user"
+  ],
+  "position_actuators": {
+   "nu": 59,
+   "na": 59,
+   "n_leg_ctrl": 48,
+   "n_adhesion_ctrl": 6,
+   "ctrl_classes": {
+    "adhesion": 6,
+    "head": 3,
+    "mouth": 0,
+    "antennae": 0,
+    "wings": 0,
+    "abdomen": 2,
+    "legs": 48,
+    "user": 0
+   },
+   "example": "coxa_abduct_T1_left",
+   "example_ctrlrange": [
+    -1.0,
+    0.7
+   ],
+   "example_gainprm0": 0.8,
+   "example_biasprm": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "dyntype": "filter",
+   "dynprm0_s": 0.01,
+   "action_spec_size": 59,
+   "joints_pos_len": 85,
+   "joints_vel_len": 85,
+   "proprioception_observables": [
+    "joints_pos",
+    "joints_vel",
+    "actuator_activation"
+   ]
+  },
+  "force_actuators": {
+   "nu": 59,
+   "na": 59,
+   "n_leg_ctrl": 48,
+   "n_adhesion_ctrl": 6,
+   "ctrl_classes": {
+    "adhesion": 6,
+    "head": 3,
+    "mouth": 0,
+    "antennae": 0,
+    "wings": 0,
+    "abdomen": 2,
+    "legs": 48,
+    "user": 0
+   },
+   "example": "coxa_abduct_T1_left",
+   "example_ctrlrange": [
+    -1.0,
+    1.0
+   ],
+   "example_gainprm0": 0.8,
+   "example_biasprm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dyntype": "filter",
+   "dynprm0_s": 0.01,
+   "action_spec_size": 59,
+   "joints_pos_len": 85,
+   "joints_vel_len": 85,
+   "proprioception_observables": [
+    "joints_pos",
+    "joints_vel",
+    "actuator_activation"
+   ]
+  },
+  "note": "force_actuators=True strips biasprm and sets ctrlrange (-1, 1): force = gainprm0 * ctrl; joint_filter adds first-order activation dynamics, act' = (ctrl - act) / dynprm0"
+ }
+}

@@ -1,0 +1,2012 @@
+{
+ "actuators": [
+  {
+   "actuator": "coxa_abduct_T1_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.870577945389076,
+    0.6251480796538361,
+    0.31411345022245835
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0384287095864428,
+   "pulse_plus_dq": 0.7390003243831403,
+   "q_probe": [
+    -1.0,
+    0.0,
+    0.7
+   ],
+   "range": [
+    -1.0,
+    0.7
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T1_left",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.012685386413445436,
+    0.09047435913083289,
+    0.12300930622954691
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.8395698450675055,
+   "pulse_plus_dq": 0.8377908679599904,
+   "q_probe": [
+    -0.8,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.8,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T1_left",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "the promotor swings the coxa forward; the model's swing dof lifts the leg about as much as it swings it",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.07666254002036656,
+    0.09047435913083289,
+    0.13752384551017938
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.2385610982140835,
+   "pulse_plus_dq": 1.7380805050317625,
+   "q_probe": [
+    -0.2,
+    0.0,
+    1.7
+   ],
+   "range": [
+    -0.2,
+    1.7
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "femur_twist_T1_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T1_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T1",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.1343061102922914,
+    0.09047435913083289,
+    0.008403781963401013
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0392403581213916,
+   "pulse_plus_dq": 1.0392257059172325,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T1_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T1_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T1",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    20.589545476968485,
+    29.183912403930822,
+    143.77547143009542
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.18978491044365126,
+   "pulse_plus_dq": 2.03805628221986,
+   "q_probe": [
+    -0.15,
+    0.0,
+    2.0
+   ],
+   "range": [
+    -0.15,
+    2.0
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T1_left",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T1_left",
+   "joint_type": "femur-tibia",
+   "leg": "T1",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    11.751550879075882,
+    88.89241960403082,
+    163.23228350674944
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.3698383977475843,
+   "pulse_plus_dq": 1.3185744836018487,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T1_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T1_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T1",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.12636970123351263,
+    -0.12058700616666426,
+    -0.0648680922476193
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7199377003387487,
+   "pulse_plus_dq": 1.2192534140284166,
+   "q_probe": [
+    -0.7,
+    0.0,
+    1.2
+   ],
+   "range": [
+    -0.7,
+    1.2
+   ],
+   "segment": "tarsus",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T1_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T1_left",
+   "joint_type": "none",
+   "leg": "T1",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9310217151263924,
+   "pulse_plus_dq": 0.9305234809687909,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "left",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "coxa_abduct_T1_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.8870498135657544,
+    0.6005096314058102,
+    0.27610472875268127
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0380862589918025,
+   "pulse_plus_dq": 0.7390506956310875,
+   "q_probe": [
+    -1.0,
+    0.0,
+    0.7
+   ],
+   "range": [
+    -1.0,
+    0.7
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T1_right",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.012634327256093782,
+    0.09035954698035134,
+    0.12160992807832001
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.8387657215101687,
+   "pulse_plus_dq": 0.8376491756972364,
+   "q_probe": [
+    -0.8,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.8,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T1_right",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "note": "the promotor swings the coxa forward; the model's swing dof lifts the leg about as much as it swings it",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.07612677071065334,
+    0.09035954698035134,
+    0.13200675770076375
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.23847454769748544,
+   "pulse_plus_dq": 1.738053181286842,
+   "q_probe": [
+    -0.2,
+    0.0,
+    1.7
+   ],
+   "range": [
+    -0.2,
+    1.7
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "femur_twist_T1_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T1_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T1",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.13325522599531933,
+    0.09035954698035134,
+    0.009329787413606266
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0392430880813281,
+   "pulse_plus_dq": 1.0396073453628523,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T1_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T1_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T1",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    21.67458311714822,
+    30.268950044110575,
+    144.86050907027524
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.1897858137813405,
+   "pulse_plus_dq": 2.0370194794523213,
+   "q_probe": [
+    -0.15,
+    0.0,
+    2.0
+   ],
+   "range": [
+    -0.15,
+    2.0
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T1_right",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T1_right",
+   "joint_type": "femur-tibia",
+   "leg": "T1",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    10.825775333990473,
+    88.10322761238746,
+    162.54340677309224
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.36650428042737,
+   "pulse_plus_dq": 1.3185759722097692,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T1_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T1_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T1",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.12495031132319624,
+    -0.12044215139282409,
+    -0.06662637594569418
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7199464233599454,
+   "pulse_plus_dq": 1.219253841404033,
+   "q_probe": [
+    -0.7,
+    0.0,
+    1.2
+   ],
+   "range": [
+    -0.7,
+    1.2
+   ],
+   "segment": "tarsus",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T1_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T1_right",
+   "joint_type": "none",
+   "leg": "T1",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9309342400867747,
+   "pulse_plus_dq": 0.9305168876423651,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "right",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "coxa_abduct_T2_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.8478657900846928,
+    0.8475569923871896,
+    0.7668660511606425
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.5392673058293941,
+   "pulse_plus_dq": 0.33167163244030085,
+   "q_probe": [
+    -0.5,
+    0.0,
+    0.3
+   ],
+   "range": [
+    -0.5,
+    0.3
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T2_left",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.08317462521234358,
+    0.024548948605706746,
+    0.1241901737159934
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7889078182073479,
+   "pulse_plus_dq": 0.8383591276608998,
+   "q_probe": [
+    -0.75,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.75,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T2_left",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "the promotor swings the coxa forward; the model's swing dof lifts the leg about as much as it swings it",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.015219060596181933,
+    0.024548948605706746,
+    0.05698967460249154
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.2378827639938337,
+   "pulse_plus_dq": 0.9384581611389485,
+   "q_probe": [
+    -0.2,
+    0.0,
+    0.9
+   ],
+   "range": [
+    -0.2,
+    0.9
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "femur_twist_T2_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T2_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T2",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.12358616024156603,
+    0.024548948605706746,
+    -0.0886047184495844
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0387021495289994,
+   "pulse_plus_dq": 1.0392331178848413,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T2_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T2_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T2",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    6.110391792822368,
+    14.704758719784767,
+    129.29631774594935
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.18772476178162217,
+   "pulse_plus_dq": 2.036636409266421,
+   "q_probe": [
+    -0.15,
+    0.0,
+    2.0
+   ],
+   "range": [
+    -0.15,
+    2.0
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T2_left",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T2_left",
+   "joint_type": "femur-tibia",
+   "leg": "T2",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    18.025343233857573,
+    95.15182420834162,
+    169.2666240953958
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.3708640922406305,
+   "pulse_plus_dq": 1.3184381118786699,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T2_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T2_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T2",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.1499484270995719,
+    -0.1234297166383081,
+    -0.015020765869107928
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.019141379046446,
+   "pulse_plus_dq": 1.8233143556838118,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.8
+   ],
+   "range": [
+    -1.0,
+    1.8
+   ],
+   "segment": "tarsus",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T2_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T2_left",
+   "joint_type": "none",
+   "leg": "T2",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9308463290258954,
+   "pulse_plus_dq": 0.9303422286409482,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "left",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "coxa_abduct_T2_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.8514062156598442,
+    0.8504635747773596,
+    0.7701547706766255
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.5392426983168458,
+   "pulse_plus_dq": 0.33002628434898484,
+   "q_probe": [
+    -0.5,
+    0.0,
+    0.3
+   ],
+   "range": [
+    -0.5,
+    0.3
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T2_right",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.08332815015175203,
+    0.024802032860244294,
+    0.12453227846197465
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7888905025782587,
+   "pulse_plus_dq": 0.8382430409145822,
+   "q_probe": [
+    -0.75,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.75,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T2_right",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "note": "the promotor swings the coxa forward; the model's swing dof lifts the leg about as much as it swings it",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.015513475730009652,
+    0.024802032860244294,
+    0.057003740227047364
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.23802276969294267,
+   "pulse_plus_dq": 0.9384563548416036,
+   "q_probe": [
+    -0.2,
+    0.0,
+    0.9
+   ],
+   "range": [
+    -0.2,
+    0.9
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "femur_twist_T2_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T2_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T2",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.12313812531615678,
+    0.024802032860244294,
+    -0.08783307770509272
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.038706567828292,
+   "pulse_plus_dq": 1.039231700169146,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T2_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T2_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T2",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    6.806943863036965,
+    15.401310789999297,
+    129.99286981616393
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.18772655368665842,
+   "pulse_plus_dq": 2.0366722252771354,
+   "q_probe": [
+    -0.15,
+    0.0,
+    2.0
+   ],
+   "range": [
+    -0.15,
+    2.0
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T2_right",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T2_right",
+   "joint_type": "femur-tibia",
+   "leg": "T2",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    17.713443282756398,
+    95.06219629341467,
+    169.54579999324042
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.370899772149921,
+   "pulse_plus_dq": 1.318439130734172,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T2_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T2_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T2",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.14964140889821498,
+    -0.12345892766271309,
+    -0.01562614557300989
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0190940701427655,
+   "pulse_plus_dq": 1.8233164307250131,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.8
+   ],
+   "range": [
+    -1.0,
+    1.8
+   ],
+   "segment": "tarsus",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T2_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T2_right",
+   "joint_type": "none",
+   "leg": "T2",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9307915192514289,
+   "pulse_plus_dq": 0.930341977375965,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "right",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "coxa_abduct_T3_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.5682272848724998,
+    0.6354300200950105,
+    0.6557444628662391
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9407607923201823,
+   "pulse_plus_dq": 0.2730994860168809,
+   "q_probe": [
+    -0.9,
+    0.0,
+    0.25
+   ],
+   "range": [
+    -0.9,
+    0.25
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T3_left",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.19182608891335984,
+    -0.18134451523990383,
+    -0.1103662991966406
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.19223978546295623,
+   "pulse_plus_dq": 0.835877794497334,
+   "q_probe": [
+    -0.15,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.15,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T3_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "the proxy tip_x_cm is not monotonic over the range on this leg",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 0,
+   "proxy_monotonic": false,
+   "proxy_values": [
+    -0.16564231978373908,
+    -0.18134451523990383,
+    -0.09337227129659784
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.338866053051037,
+   "pulse_plus_dq": 1.3370810034655838,
+   "q_probe": [
+    -0.3,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -0.3,
+    1.3
+   ],
+   "segment": "coxa",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T3_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T3_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T3",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.07402531639423456,
+    -0.18134451523990383,
+    -0.22297790895716843
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0385543951426,
+   "pulse_plus_dq": 1.0403565201281646,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T3_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T3_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T3",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    29.09027809045705,
+    68.08692281943674,
+    152.21383175294167
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7361188496983994,
+   "pulse_plus_dq": 1.537153127300525,
+   "q_probe": [
+    -0.7,
+    0.0,
+    1.5
+   ],
+   "range": [
+    -0.7,
+    1.5
+   ],
+   "segment": "femur",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T3_left",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T3_left",
+   "joint_type": "femur-tibia",
+   "leg": "T3",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    9.029912854702063,
+    86.35167979297097,
+    160.82321615784403
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.3410097560777263,
+   "pulse_plus_dq": 1.3188698478396095,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T3_left",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T3_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T3",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.15726270575791698,
+    -0.1234851657450444,
+    -0.038179970049052735
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.8191417765203866,
+   "pulse_plus_dq": 1.2194863944366807,
+   "q_probe": [
+    -0.8,
+    0.0,
+    1.2
+   ],
+   "range": [
+    -0.8,
+    1.2
+   ],
+   "segment": "tarsus",
+   "side": "left",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T3_left",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T3_left",
+   "joint_type": "none",
+   "leg": "T3",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.930573155882874,
+   "pulse_plus_dq": 0.930586283773933,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "left",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "coxa_abduct_T3_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "abduct",
+   "joint": "coxa_abduct_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    0.5568033765401093,
+    0.6372862669163525,
+    0.6611775267964957
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.941158982086876,
+   "pulse_plus_dq": 0.2728627282780011,
+   "q_probe": [
+    -0.9,
+    0.0,
+    0.25
+   ],
+   "range": [
+    -0.9,
+    0.25
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T3_right",
+   "confidence": "low",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "coxa_twist_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.19192558329491685,
+    -0.18124615969098942,
+    -0.10905721087521036
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.19209532870745638,
+   "pulse_plus_dq": 0.8350968816800066,
+   "q_probe": [
+    -0.15,
+    0.0,
+    0.8
+   ],
+   "range": [
+    -0.15,
+    0.8
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": 1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "coxa_T3_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "coxa_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "note": "the proxy tip_x_cm is not monotonic over the range on this leg",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "proxy_direction": 0,
+   "proxy_monotonic": false,
+   "proxy_values": [
+    -0.1659900004994747,
+    -0.18124615969098942,
+    -0.09104120974349786
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.3391905474105172,
+   "pulse_plus_dq": 1.3368977080613342,
+   "q_probe": [
+    -0.3,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -0.3,
+    1.3
+   ],
+   "segment": "coxa",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T3_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "twist",
+   "joint": "femur_twist_T3_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T3",
+   "note": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "proxy_direction": -1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.07277805318748594,
+    -0.18124615969098942,
+    -0.222878809112269
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.0385400250478833,
+   "pulse_plus_dq": 1.0403742696706249,
+   "q_probe": [
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": null,
+   "source": "placeholder"
+  },
+  {
+   "actuator": "femur_T3_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "femur_T3_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T3",
+   "note": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    28.09425988247657,
+    67.12871526885384,
+    151.4223067615757
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.7361639460537879,
+   "pulse_plus_dq": 1.5358722539511371,
+   "q_probe": [
+    -0.7,
+    0.0,
+    1.5
+   ],
+   "range": [
+    -0.7,
+    1.5
+   ],
+   "segment": "femur",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tibia_T3_right",
+   "confidence": "high",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tibia_T3_right",
+   "joint_type": "femur-tibia",
+   "leg": "T3",
+   "note": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    9.381016324032107,
+    86.71686876845719,
+    161.1946695675713
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -1.3459037360389432,
+   "pulse_plus_dq": 1.3188608480877142,
+   "q_probe": [
+    -1.35,
+    0.0,
+    1.3
+   ],
+   "range": [
+    -1.35,
+    1.3
+   ],
+   "segment": "tibia",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus_T3_right",
+   "confidence": "medium",
+   "ctrl_to_q": 1,
+   "dof": "extend",
+   "joint": "tarsus_T3_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T3",
+   "note": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "proxy_direction": 1,
+   "proxy_monotonic": true,
+   "proxy_values": [
+    -0.1570212665761937,
+    -0.12329085707368648,
+    -0.03810557660248408
+   ],
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.8191373115540007,
+   "pulse_plus_dq": 1.2194861337008838,
+   "q_probe": [
+    -0.8,
+    0.0,
+    1.2
+   ],
+   "range": [
+    -0.8,
+    1.2
+   ],
+   "segment": "tarsus",
+   "side": "right",
+   "sign": -1.0,
+   "source": "measured"
+  },
+  {
+   "actuator": "tarsus2_T3_right",
+   "confidence": "none",
+   "ctrl_to_q": 1,
+   "dof": "tendon",
+   "joint": "tarsus2_T3_right",
+   "joint_type": "none",
+   "leg": "T3",
+   "note": "the tarsal tendon has no motor pool in the coupling (pulse recorded, no sign)",
+   "proxy": null,
+   "pulse_clean": true,
+   "pulse_minus_dq": -0.9306276109150227,
+   "pulse_plus_dq": 0.9306039949163373,
+   "range": [
+    -1.0,
+    1.0
+   ],
+   "segment": "tarsus2",
+   "side": "right",
+   "sign": null,
+   "source": "unmapped"
+  },
+  {
+   "actuator": "adhere_claw_T1_left",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T1_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T1",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "left",
+   "sign": 1.0,
+   "source": "by construction"
+  },
+  {
+   "actuator": "adhere_claw_T1_right",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T1_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T1",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "right",
+   "sign": 1.0,
+   "source": "by construction"
+  },
+  {
+   "actuator": "adhere_claw_T2_left",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T2_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T2",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "left",
+   "sign": 1.0,
+   "source": "by construction"
+  },
+  {
+   "actuator": "adhere_claw_T2_right",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T2_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T2",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "right",
+   "sign": 1.0,
+   "source": "by construction"
+  },
+  {
+   "actuator": "adhere_claw_T3_left",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T3_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T3",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "left",
+   "sign": 1.0,
+   "source": "by construction"
+  },
+  {
+   "actuator": "adhere_claw_T3_right",
+   "confidence": "none",
+   "dof": "adhesion",
+   "joint": "claw_T3_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T3",
+   "note": "a 0..1 grip actuator driven one-sided by the long tendon pool; +1 by construction",
+   "proxy": null,
+   "segment": "claw",
+   "side": "right",
+   "sign": 1.0,
+   "source": "by construction"
+  }
+ ],
+ "constants": {
+  "physics_dt_s": 0.01,
+  "pulse_ctrl": 1.0,
+  "pulse_s": 0.05
+ },
+ "conventions": {
+  "CHOSEN": "the proxies, the reading of each plus pool's action as a proxy direction, the probe points",
+  "MEASURED": "pulse dq, proxy values, ranges, standing pose",
+  "proxy": "mj_forward with the joint at [range lo, standing, range hi] and every other joint standing; positions in the thorax frame (+x forward, +y left, +z up); monotonic when strictly ordered",
+  "pulse": "from the standing pose, ctrl on one actuator for pulse_s with every other actuator at rest; dq of its joint (tendon length for a tendon); clean when +1 gives dq > 0 and -1 gives dq < 0",
+  "sign": "ctrl_to_q * proxy_direction * plus_direction; written only when the pulse is clean and the proxy is monotonic and the plus pool's action is assignable"
+ },
+ "module": "body/signs.py",
+ "placeholders": [
+  {
+   "actuator": "coxa_abduct_T1_left",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "femur_twist_T1_left",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  },
+  {
+   "actuator": "coxa_abduct_T1_right",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "femur_twist_T1_right",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  },
+  {
+   "actuator": "coxa_abduct_T2_left",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "femur_twist_T2_left",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  },
+  {
+   "actuator": "coxa_abduct_T2_right",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "femur_twist_T2_right",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  },
+  {
+   "actuator": "coxa_abduct_T3_left",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "coxa_T3_left",
+   "joint_type": "thorax-coxa",
+   "reason": "the proxy tip_x_cm is not monotonic over the range on this leg"
+  },
+  {
+   "actuator": "femur_twist_T3_left",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  },
+  {
+   "actuator": "coxa_abduct_T3_right",
+   "joint_type": "thorax-coxa",
+   "reason": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "actuator": "coxa_T3_right",
+   "joint_type": "thorax-coxa",
+   "reason": "the proxy tip_x_cm is not monotonic over the range on this leg"
+  },
+  {
+   "actuator": "femur_twist_T3_right",
+   "joint_type": "trochanter-femur",
+   "reason": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  }
+ ],
+ "provenance": {
+  "mode": "force",
+  "model": "C:\\FruitFlyAI\\.venv312\\Lib\\site-packages\\flybody\\fruitfly\\assets\\floor.xml",
+  "mujoco": "3.13.0",
+  "n_actuators": 54
+ },
+ "rules": [
+  {
+   "confidence": "high",
+   "dof": "extend",
+   "joint_type": "femur-tibia",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "closes the knee",
+   "plus_direction": -1,
+   "proxy": "knee_interior_angle_deg",
+   "segment": "tibia",
+   "why": "the femur-tibia flexor closes the interior angle between femur and tibia; the model's knee opens with +q"
+  },
+  {
+   "confidence": "medium",
+   "dof": "extend",
+   "joint_type": "coxa-trochanter",
+   "plus": "flexor (muscle_group)",
+   "plus_action": "folds the femur toward the coxa (levation)",
+   "plus_direction": -1,
+   "proxy": "coxa_femur_interior_angle_deg",
+   "segment": "femur",
+   "why": "the trochanter flexor is the levator; the extensor pool holds the depressor and the jump muscle, which straighten the coxa-femur angle; the model has no trochanter, its femur joint stands in"
+  },
+  {
+   "confidence": "low",
+   "dof": "extend",
+   "joint_type": "thorax-coxa",
+   "plus": "promotor (sub-pool)",
+   "plus_action": "swings the leg tip forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "segment": "coxa",
+   "why": "the promotor swings the coxa forward; the model's swing dof lifts the leg about as much as it swings it"
+  },
+  {
+   "confidence": "low",
+   "dof": "twist",
+   "joint_type": "thorax-coxa",
+   "plus": "anterior rotator (sub-pool)",
+   "plus_action": "rolls the coxa so the distal leg swings forward",
+   "plus_direction": 1,
+   "proxy": "tip_x_cm",
+   "segment": "coxa",
+   "why": "the twist axis is the coxa's long axis; anterior rotation is read as the distal leg moving forward"
+  },
+  {
+   "confidence": "medium",
+   "dof": "extend",
+   "joint_type": "tibia-tarsus",
+   "plus": "flexor (muscle_group) = tarsus depressor",
+   "plus_action": "lowers the leg tip",
+   "plus_direction": -1,
+   "proxy": "tip_z_cm",
+   "segment": "tarsus",
+   "why": "stage 0 labels the tarsus depressor the flexor and the levator the extensor; the depressor presses the tip down"
+  },
+  {
+   "confidence": "none",
+   "dof": "abduct",
+   "joint_type": "thorax-coxa",
+   "plus": "remotor / abductor (sub-pool)",
+   "plus_action": "moves the leg away from the midline and back",
+   "plus_direction": null,
+   "proxy": "femur_lateral_unit",
+   "segment": "coxa",
+   "why": "not assignable: the model's coxa_abduct axis is neither the abduction nor the remotion axis of the animal, and its effect on the femur's direction differs between legs (measured, reported)"
+  },
+  {
+   "confidence": "none",
+   "dof": "twist",
+   "joint_type": "trochanter-femur",
+   "plus": "femur reductor (sub-pool, one-sided)",
+   "plus_action": "rolls the femur about its long axis",
+   "plus_direction": null,
+   "proxy": "tip_x_cm",
+   "segment": "femur",
+   "why": "not assignable: +q swings the tibia back by rolling the femur (measured); which way the reductor rolls it is not in the name"
+  }
+ ],
+ "signs": {
+  "coxa_T1_left": 1.0,
+  "coxa_T1_right": 1.0,
+  "coxa_T2_left": 1.0,
+  "coxa_T2_right": 1.0,
+  "coxa_twist_T1_left": 1.0,
+  "coxa_twist_T1_right": 1.0,
+  "coxa_twist_T2_left": 1.0,
+  "coxa_twist_T2_right": 1.0,
+  "coxa_twist_T3_left": 1.0,
+  "coxa_twist_T3_right": 1.0,
+  "femur_T1_left": -1.0,
+  "femur_T1_right": -1.0,
+  "femur_T2_left": -1.0,
+  "femur_T2_right": -1.0,
+  "femur_T3_left": -1.0,
+  "femur_T3_right": -1.0,
+  "tarsus_T1_left": -1.0,
+  "tarsus_T1_right": -1.0,
+  "tarsus_T2_left": -1.0,
+  "tarsus_T2_right": -1.0,
+  "tarsus_T3_left": -1.0,
+  "tarsus_T3_right": -1.0,
+  "tibia_T1_left": -1.0,
+  "tibia_T1_right": -1.0,
+  "tibia_T2_left": -1.0,
+  "tibia_T2_right": -1.0,
+  "tibia_T3_left": -1.0,
+  "tibia_T3_right": -1.0
+ },
+ "stage": 2,
+ "summary": {
+  "by_segment_dof": {
+   "claw/adhesion: by construction": 6,
+   "coxa/abduct: placeholder": 6,
+   "coxa/extend: measured": 4,
+   "coxa/extend: placeholder": 2,
+   "coxa/twist: measured": 6,
+   "femur/extend: measured": 6,
+   "femur/twist: placeholder": 6,
+   "tarsus/extend: measured": 6,
+   "tarsus2/tendon: unmapped": 6,
+   "tibia/extend: measured": 6
+  },
+  "n_by_construction": 6,
+  "n_measured": 28,
+  "n_placeholder": 14,
+  "n_pulse_clean": 48,
+  "n_pulsed": 48,
+  "n_unmapped": 6,
+  "signs_by_segment_dof": {
+   "coxa/extend": [
+    1.0
+   ],
+   "coxa/twist": [
+    1.0
+   ],
+   "femur/extend": [
+    -1.0
+   ],
+   "tarsus/extend": [
+    -1.0
+   ],
+   "tibia/extend": [
+    -1.0
+   ]
+  }
+ }
+}

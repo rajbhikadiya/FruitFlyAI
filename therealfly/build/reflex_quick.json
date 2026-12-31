@@ -1,0 +1,1358 @@
+{
+ "stage": "reflex (cord/PROTOCOL_REFLEX.md)",
+ "question": "when one knee of the standing fly is displaced and the committed encoding drives that leg's FeCO, do that leg's knee pools answer with the resisting sign, locally, on the measured wiring and not on its scramble, without the cord igniting?",
+ "quick": true,
+ "note": "a --quick smoke of the apparatus (fewer seeds, legs and arms); not a result of the protocol",
+ "protocol": {
+  "path": "C:\\Users\\USER\\claude\\therealfly\\cord\\PROTOCOL_REFLEX.md",
+  "md5": "618cd086a1302ddb9a48d2305bfd98fc"
+ },
+ "verdict": "NOT EVALUABLE",
+ "verdict_why": "tonic ignition: a SILENT trial had >= 10 % of the VNC active in a REST step",
+ "verdict_note": "the protocol's verdict is the STANDING arm's; LOCAL and V2 are reported under their own names and never promote it",
+ "arms": {
+  "STANDING": {
+   "verdict": "NOT EVALUABLE",
+   "why": "tonic ignition: a SILENT trial had >= 10 % of the VNC active in a REST step",
+   "flags": {
+    "verdict": "NOT EVALUABLE",
+    "why": "tonic ignition: a SILENT trial had >= 10 % of the VNC active in a REST step",
+    "R1_EXT": false,
+    "R1_FLEX": false,
+    "R2": false,
+    "R3": true,
+    "R4": false,
+    "R4_tonic": false
+   },
+   "void_under_strict_R0": true,
+   "void_under_R0_excluding_contact": false,
+   "R0": {
+    "passed": false,
+    "n": 8,
+    "passed_excluding_contact": true,
+    "failing": [
+     "REAL/T1_left/EXT/0",
+     "REAL/T1_left/FLEX/0",
+     "SCRAMBLED/T1_left/EXT/0",
+     "SCRAMBLED/T1_left/FLEX/0",
+     "REAL/T1_left/EXT/1",
+     "REAL/T1_left/FLEX/1",
+     "SCRAMBLED/T1_left/EXT/1",
+     "SCRAMBLED/T1_left/FLEX/1"
+    ],
+    "failing_excluding_contact": [],
+    "note": "the protocol says R0 must hold or the run is void; both readings are written (deviations, 2026-09-13) and the verdict below is the metrics' verdict either way",
+    "touch_change": {
+     "REAL/T1_left/EXT/0": 0.0,
+     "REAL/T1_left/FLEX/0": 50.07013295127459,
+     "SCRAMBLED/T1_left/EXT/0": 0.0,
+     "SCRAMBLED/T1_left/FLEX/0": 50.07013295127459,
+     "REAL/T1_left/EXT/1": 0.0,
+     "REAL/T1_left/FLEX/1": 50.07013295127459,
+     "SCRAMBLED/T1_left/EXT/1": 0.0,
+     "SCRAMBLED/T1_left/FLEX/1": 50.07013295127459
+    },
+    "rows": {
+     "REAL/T1_left/EXT/0": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 133.03723311872312,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 133.03723311872312,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 0.097899337459328,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 0.08625055262714199,
+       "T2_right/campaniform/contact": 0.035384391286818584,
+       "T3_left/campaniform/contact": 0.08401658454781824,
+       "T3_right/campaniform/contact": 0.097899337459328
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       0.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "REAL/T1_left/FLEX/0": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 90.35899329637122,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 90.35899329637121,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 176.05304848511523,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 58.446115422619684,
+       "T2_right/campaniform/contact": 106.45482300767446,
+       "T3_left/campaniform/contact": 35.87782761893257,
+       "T3_right/campaniform/contact": 176.05304848511523
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       200.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "SCRAMBLED/T1_left/EXT/0": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 133.03723311872312,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 133.03723311872312,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 0.097899337459328,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 0.08625055262714199,
+       "T2_right/campaniform/contact": 0.035384391286818584,
+       "T3_left/campaniform/contact": 0.08401658454781824,
+       "T3_right/campaniform/contact": 0.097899337459328
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       0.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "SCRAMBLED/T1_left/FLEX/0": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 90.35899329637122,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 90.35899329637121,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 176.05304848511523,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 58.446115422619684,
+       "T2_right/campaniform/contact": 106.45482300767446,
+       "T3_left/campaniform/contact": 35.87782761893257,
+       "T3_right/campaniform/contact": 176.05304848511523
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       200.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "REAL/T1_left/EXT/1": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 133.03723311872312,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 133.03723311872312,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 0.097899337459328,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 0.08625055262714199,
+       "T2_right/campaniform/contact": 0.035384391286818584,
+       "T3_left/campaniform/contact": 0.08401658454781824,
+       "T3_right/campaniform/contact": 0.097899337459328
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       0.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "REAL/T1_left/FLEX/1": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 90.35899329637122,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 90.35899329637121,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 176.05304848511523,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 58.446115422619684,
+       "T2_right/campaniform/contact": 106.45482300767446,
+       "T3_left/campaniform/contact": 35.87782761893257,
+       "T3_right/campaniform/contact": 176.05304848511523
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       200.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "SCRAMBLED/T1_left/EXT/1": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 133.03723311872312,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 133.03723311872312,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 0.097899337459328,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 0.08625055262714199,
+       "T2_right/campaniform/contact": 0.035384391286818584,
+       "T3_left/campaniform/contact": 0.08401658454781824,
+       "T3_right/campaniform/contact": 0.097899337459328
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       0.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     },
+     "SCRAMBLED/T1_left/FLEX/1": {
+      "claw_rest": 111.69811320754715,
+      "claw_hold": 90.35899329637122,
+      "clubhook_ramp": [
+       31.41592653589793,
+       31.41592653589793
+      ],
+      "clubhook_hold": [
+       0.0,
+       0.0
+      ],
+      "expected": {
+       "claw_rest": 111.69811320754717,
+       "claw_hold": 90.35899329637121,
+       "clubhook_ramp": 31.41592653589793,
+       "clubhook_hold": 0.0
+      },
+      "others_max_span_hz": 176.05304848511523,
+      "others_varying": [
+       "T2_left/campaniform/contact",
+       "T2_right/campaniform/contact",
+       "T3_left/campaniform/contact",
+       "T3_right/campaniform/contact"
+      ],
+      "others_varying_span_hz": {
+       "T2_left/campaniform/contact": 58.446115422619684,
+       "T2_right/campaniform/contact": 106.45482300767446,
+       "T3_left/campaniform/contact": 35.87782761893257,
+       "T3_right/campaniform/contact": 176.05304848511523
+      },
+      "others_varying_excluding_contact": [],
+      "campaniform_rest_hold": [
+       0.0,
+       200.0
+      ],
+      "others_undriven": null,
+      "checks": {
+       "claw_rest": true,
+       "claw_hold": true,
+       "clubhook_ramp": true,
+       "clubhook_hold": true,
+       "others_constant": false,
+       "others_undriven": true
+      },
+      "passed": false,
+      "passed_excluding_contact": true
+     }
+    }
+   },
+   "R1": {
+    "condition": "REAL",
+    "per_case": {
+     "T1_left/EXT": {
+      "R": -90.53333333333333,
+      "SE": 144.53751723649083,
+      "n": 2,
+      "n0": 2,
+      "mean_D": -131.75,
+      "mean_D0": -41.216666666666676,
+      "D": [
+       -271.0333333333333,
+       7.533333333333331
+      ],
+      "D0": [
+       -79.83333333333334,
+       -2.600000000000002
+      ],
+      "evaluable": true,
+      "reason": "",
+      "se_multiple": 2.0,
+      "seeds": [
+       0,
+       1
+      ],
+      "flexor_part": 5.466666666666665,
+      "extensor_part": 96.0,
+      "pool_leg": "T1_left",
+      "passed": false,
+      "contralateral": {
+       "R": -84.42857142857142,
+       "SE": 84.43952370344888,
+       "n": 2,
+       "n0": 2,
+       "mean_D": -94.46428571428571,
+       "mean_D0": -10.035714285714286,
+       "D": [
+        -10.142857142857144,
+        -178.78571428571428
+       ],
+       "D0": [
+        -5.571428571428573,
+        -14.5
+       ],
+       "evaluable": true,
+       "reason": "",
+       "se_multiple": 2.0,
+       "seeds": [
+        0,
+        1
+       ],
+       "flexor_part": -2.4285714285714284,
+       "extensor_part": 82.0,
+       "pool_leg": "T1_right"
+      }
+     },
+     "T1_left/FLEX": {
+      "R": 75.06666666666669,
+      "SE": 71.6475362063794,
+      "n": 2,
+      "n0": 2,
+      "mean_D": 33.85000000000001,
+      "mean_D0": -41.216666666666676,
+      "D": [
+       -26.5,
+       94.20000000000002
+      ],
+      "D0": [
+       -79.83333333333334,
+       -2.600000000000002
+      ],
+      "evaluable": true,
+      "reason": "",
+      "se_multiple": 2.0,
+      "seeds": [
+       0,
+       1
+      ],
+      "flexor_part": 59.06666666666668,
+      "extensor_part": -16.0,
+      "pool_leg": "T1_left",
+      "passed": false,
+      "contralateral": {
+       "R": -106.57142857142857,
+       "SE": 104.27417989050181,
+       "n": 2,
+       "n0": 2,
+       "mean_D": -116.60714285714286,
+       "mean_D0": -10.035714285714286,
+       "D": [
+        -12.42857142857143,
+        -220.78571428571428
+       ],
+       "D0": [
+        -5.571428571428573,
+        -14.5
+       ],
+       "evaluable": true,
+       "reason": "",
+       "se_multiple": 2.0,
+       "seeds": [
+        0,
+        1
+       ],
+       "flexor_part": -3.5714285714285716,
+       "extensor_part": 103.0,
+       "pool_leg": "T1_right"
+      }
+     }
+    },
+    "EXT_legs_passing": [],
+    "EXT_passed": false,
+    "FLEX_legs_passing": [],
+    "FLEX_passed": false,
+    "required_legs": 2,
+    "n_evaluable": 2,
+    "n_with_data": 2
+   },
+   "R2": {
+    "passed": false,
+    "defined": false,
+    "reason": "no case passed R1, so R2 is undefined",
+    "per_case": {}
+   },
+   "R3": {
+    "passed": true,
+    "scrambled_cases_passing": [],
+    "n_passing": 0,
+    "n_cases": 2,
+    "n_evaluable": 2,
+    "max_passing": 1,
+    "reason": ""
+   },
+   "R4": {
+    "passed": false,
+    "tonic_ok": false,
+    "n_real": 6,
+    "n_real_failing": 6,
+    "max_active_frac_hold_real": 0.17121751747790528,
+    "max_active_frac_rest_silent": 0.15516862331266765,
+    "scrambled_passed": false,
+    "max_active_frac_hold_scrambled": 0.6284571076814844,
+    "rows": {
+     "REAL/T1_left/EXT/0": {
+      "condition": "REAL",
+      "active_frac_max_hold": 0.14892494393879435,
+      "active_frac_max_rest": 0.15516862331266765,
+      "rate_rest": 47.87451083849975,
+      "rate_hold": 44.37180670975684,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "REAL/T1_left/FLEX/0": {
+      "condition": "REAL",
+      "active_frac_max_hold": 0.152838235940729,
+      "active_frac_max_rest": 0.15516862331266765,
+      "rate_rest": 47.87451083849975,
+      "rate_hold": 46.91940377258937,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SILENT/-/-/0": {
+      "condition": "SILENT",
+      "active_frac_max_hold": 0.16330299432792508,
+      "active_frac_max_rest": 0.15516862331266765,
+      "rate_rest": 47.87451083849975,
+      "rate_hold": 51.28100954139736,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SCRAMBLED/T1_left/EXT/0": {
+      "condition": "SCRAMBLED",
+      "active_frac_max_hold": 0.6284571076814844,
+      "active_frac_max_rest": 0.6348326957745241,
+      "rate_rest": 262.6111330958977,
+      "rate_hold": 257.3579562942444,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SCRAMBLED/T1_left/FLEX/0": {
+      "condition": "SCRAMBLED",
+      "active_frac_max_hold": 0.627225959635932,
+      "active_frac_max_rest": 0.6348326957745241,
+      "rate_rest": 262.6111330958977,
+      "rate_hold": 251.87618168227584,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SILENT-SCRAMBLED/-/-/0": {
+      "condition": "SILENT-SCRAMBLED",
+      "active_frac_max_hold": 0.6241041199489953,
+      "active_frac_max_rest": 0.6348326957745241,
+      "rate_rest": 262.6111330958977,
+      "rate_hold": 255.1119905025722,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "REAL/T1_left/EXT/1": {
+      "condition": "REAL",
+      "active_frac_max_hold": 0.169019038825133,
+      "active_frac_max_rest": 0.15288220551378445,
+      "rate_rest": 44.05333509211626,
+      "rate_hold": 58.60739568218793,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "REAL/T1_left/FLEX/1": {
+      "condition": "REAL",
+      "active_frac_max_hold": 0.17121751747790528,
+      "active_frac_max_rest": 0.15288220551378445,
+      "rate_rest": 44.05333509211626,
+      "rate_hold": 58.75214351668646,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SILENT/-/-/1": {
+      "condition": "SILENT",
+      "active_frac_max_hold": 0.16233566372070526,
+      "active_frac_max_rest": 0.15288220551378445,
+      "rate_rest": 44.05333509211626,
+      "rate_hold": 55.38284307259376,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SCRAMBLED/T1_left/EXT/1": {
+      "condition": "SCRAMBLED",
+      "active_frac_max_hold": 0.5991294024535022,
+      "active_frac_max_rest": 0.6040100250626567,
+      "rate_rest": 246.23554500285803,
+      "rate_hold": 241.74383326737893,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SCRAMBLED/T1_left/FLEX/1": {
+      "condition": "SCRAMBLED",
+      "active_frac_max_hold": 0.6046255990854329,
+      "active_frac_max_rest": 0.6040100250626567,
+      "rate_rest": 246.23554500285803,
+      "rate_hold": 245.73627050081345,
+      "a": false,
+      "b": true,
+      "passed": false
+     },
+     "SILENT-SCRAMBLED/-/-/1": {
+      "condition": "SILENT-SCRAMBLED",
+      "active_frac_max_hold": 0.6116607307743042,
+      "active_frac_max_rest": 0.6040100250626567,
+      "rate_rest": 246.23554500285803,
+      "rate_hold": 246.77588708613644,
+      "a": false,
+      "b": true,
+      "passed": false
+     }
+    }
+   },
+   "R1_scrambled": {
+    "condition": "SCRAMBLED",
+    "per_case": {
+     "T1_left/EXT": {
+      "R": -55.73333333333326,
+      "SE": 65.7133167630428,
+      "n": 2,
+      "n0": 2,
+      "mean_D": 16.76666666666665,
+      "mean_D0": 72.49999999999991,
+      "D": [
+       -1.2333333333333485,
+       34.76666666666665
+      ],
+      "D0": [
+       9.299999999999898,
+       135.69999999999993
+      ],
+      "evaluable": true,
+      "reason": "",
+      "se_multiple": 2.0,
+      "seeds": [
+       0,
+       1
+      ],
+      "flexor_part": 2.2666666666667368,
+      "extensor_part": 58.0,
+      "pool_leg": "T1_left",
+      "passed": false,
+      "contralateral": {
+       "R": -2.4285714285714164,
+       "SE": 115.70904970516985,
+       "n": 2,
+       "n0": 2,
+       "mean_D": 81.3928571428572,
+       "mean_D0": 83.82142857142861,
+       "D": [
+        -5.071428571428498,
+        167.8571428571429
+       ],
+       "D0": [
+        6.928571428571473,
+        160.71428571428575
+       ],
+       "evaluable": true,
+       "reason": "",
+       "se_multiple": 2.0,
+       "seeds": [
+        0,
+        1
+       ],
+       "flexor_part": -2.4285714285714306,
+       "extensor_part": 0.0,
+       "pool_leg": "T1_right"
+      }
+     },
+     "T1_left/FLEX": {
+      "R": -38.33333333333326,
+      "SE": 66.59759755426619,
+      "n": 2,
+      "n0": 2,
+      "mean_D": 34.16666666666666,
+      "mean_D0": 72.49999999999991,
+      "D": [
+       55.16666666666663,
+       13.166666666666686
+      ],
+      "D0": [
+       9.299999999999898,
+       135.69999999999993
+      ],
+      "evaluable": true,
+      "reason": "",
+      "se_multiple": 2.0,
+      "seeds": [
+       0,
+       1
+      ],
+      "flexor_part": -5.3333333333332575,
+      "extensor_part": 33.0,
+      "pool_leg": "T1_left",
+      "passed": false,
+      "contralateral": {
+       "R": 12.999999999999986,
+       "SE": 116.78041709262102,
+       "n": 2,
+       "n0": 2,
+       "mean_D": 96.8214285714286,
+       "mean_D0": 83.82142857142861,
+       "D": [
+        8.928571428571445,
+        184.71428571428575
+       ],
+       "D0": [
+        6.928571428571473,
+        160.71428571428575
+       ],
+       "evaluable": true,
+       "reason": "",
+       "se_multiple": 2.0,
+       "seeds": [
+        0,
+        1
+       ],
+       "flexor_part": 10.999999999999986,
+       "extensor_part": -2.0,
+       "pool_leg": "T1_right"
+      }
+     }
+    },
+    "EXT_legs_passing": [],
+    "EXT_passed": false,
+    "FLEX_legs_passing": [],
+    "FLEX_passed": false,
+    "required_legs": 2,
+    "n_evaluable": 2,
+    "n_with_data": 2
+   },
+   "reported": {
+    "T1_left/EXT": {
+     "latency_ms": [
+      null,
+      null
+     ],
+     "joints_hold_minus_rest_mean": {
+      "coxa-trochanter": -16.184210526315788,
+      "femur-tibia": -13.499999999999991,
+      "pretarsus (long tendon)": 0.25,
+      "thorax-coxa": 34.84615384615386,
+      "tibia-tarsus": -5.357142857142856,
+      "trochanter-femur": -48.125
+     },
+     "flexor_post_minus_rest_mean": -14.666666666666664
+    },
+    "T1_left/FLEX": {
+     "latency_ms": [
+      null,
+      190.0
+     ],
+     "joints_hold_minus_rest_mean": {
+      "coxa-trochanter": 52.65789473684209,
+      "femur-tibia": 20.617647058823533,
+      "pretarsus (long tendon)": 8.5,
+      "thorax-coxa": 56.538461538461554,
+      "tibia-tarsus": -20.214285714285715,
+      "trochanter-femur": 59.875
+     },
+     "flexor_post_minus_rest_mean": 34.16666666666666
+    }
+   },
+   "leg_mn_active": {
+    "REAL": {
+     "mean": 231.25,
+     "min": 228,
+     "max": 234
+    },
+    "SCRAMBLED": {
+     "mean": 321.25,
+     "min": 312,
+     "max": 331
+    },
+    "SILENT": {
+     "mean": 230.5,
+     "min": 229,
+     "max": 232
+    },
+    "SILENT-SCRAMBLED": {
+     "mean": 322.0,
+     "min": 313,
+     "max": 331
+    }
+   },
+   "seeds": [
+    0,
+    1
+   ],
+   "legs": [
+    "T1_left"
+   ],
+   "n_trials": 12,
+   "n_by_condition": {
+    "REAL": 4,
+    "SCRAMBLED": 4,
+    "SILENT": 2,
+    "SILENT-SCRAMBLED": 2
+   },
+   "name": "NOT EVALUABLE"
+  }
+ },
+ "R5": {
+  "gating": false,
+  "run": false,
+  "reason": "not run"
+ },
+ "closed_loop": {
+  "run": false,
+  "reason": "--closed not given"
+ },
+ "constants": {
+  "physics_dt_s": 0.01,
+  "amplitude_rad": 0.3141592653589793,
+  "amplitude_deg": 18.0,
+  "ramp_s": 0.1,
+  "hold_s": 0.3,
+  "return_s": 0.1,
+  "rest_before_s": 0.3,
+  "rest_after_s": 0.3,
+  "velocity_rad_s": 3.141592653589793,
+  "velocity_deg_s": 180.0,
+  "windows_s": {
+   "REST": [
+    0.1,
+    0.3
+   ],
+   "RAMP": [
+    0.3,
+    0.4
+   ],
+   "HOLD": [
+    0.45,
+    0.7
+   ],
+   "POST": [
+    0.9,
+    1.1
+   ]
+  },
+  "legs_tested": [
+   "T1_left",
+   "T2_left",
+   "T3_left"
+  ],
+  "directions": [
+   "EXT",
+   "FLEX"
+  ],
+  "direction_sign": {
+   "EXT": 1.0,
+   "FLEX": -1.0
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "conditions": [
+   "REAL",
+   "SCRAMBLED",
+   "SILENT",
+   "SILENT-SCRAMBLED"
+  ],
+  "arms": [
+   "STANDING",
+   "LOCAL",
+   "V2"
+  ],
+  "scramble": "cord.rhythm.scramble_vnc_targets on cord.rhythm.vnc_mask, rng (seed, 1), via body.openloop.wired",
+  "se_multiple": 2.0,
+  "r1_min_legs": 2,
+  "r3_max_scrambled_passing": 1,
+  "r4_active_fraction": 0.1,
+  "r4_rate_multiple": 4.0,
+  "r4_rate_offset_hz": 0.5,
+  "r0_tol_hz": 0.01,
+  "r0_protocol_hz": {
+   "claw_rest": 111.7,
+   "claw_hold_EXT": 133.04,
+   "claw_hold_FLEX": 90.36,
+   "clubhook_ramp": 31.42
+  },
+  "r5_legs": [
+   "T2_left",
+   "T3_left"
+  ],
+  "r5_groups": {
+   "claw_SNpp50": [
+    "claw",
+    [
+     "SNpp50"
+    ]
+   ],
+   "claw_SNpp51": [
+    "claw",
+    [
+     "SNpp51"
+    ]
+   ],
+   "hook_SNpp39": [
+    "hook",
+    [
+     "SNpp39"
+    ]
+   ],
+   "hook_SNpp41": [
+    "hook",
+    [
+     "SNpp41"
+    ]
+   ],
+   "club_all": [
+    "club",
+    "all"
+   ]
+  },
+  "latency_rule": "first step from ramp onset at which the flexor pool's step rate exceeds its REST mean + 3 REST SD",
+  "statistic": "D = [F - E]_HOLD - [F - E]_REST per trial; R = mean_s D - mean_s D0; SE = sqrt(SD(D)^2/n + SD(D0)^2/n)",
+  "pass_rule": "R1-EXT on >= 2 of 3 legs AND R1-FLEX on >= 2 of 3 legs AND R2 AND R3 AND R4; outcomes in order NOT EVALUABLE, PASS, ONE-SIDED, FAIL",
+  "closed_loop": {
+   "pulse_s": 0.05,
+   "ladder": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+   ],
+   "target_rad": 0.3141592653589793,
+   "min_reach_rad": 0.1,
+   "rest_s": 0.3,
+   "trial_s": 0.8,
+   "calibration_s": 0.35,
+   "windows_s": {
+    "PRE": [
+     0.2,
+     0.3
+    ],
+    "PULSE": [
+     0.3,
+     0.35
+    ],
+    "C0": [
+     0.3,
+     0.45
+    ],
+    "C1": [
+     0.35,
+     0.65
+    ]
+   },
+   "height_fraction": 0.7,
+   "min_legs": 2,
+   "c1": "X = mean over 350-650 ms of |q - q_pre|; pass when mean_s X_CORD < X_PASSIVE by more than 2 SE",
+   "passive": "the cord's ctrl held at 0; the brain is not stepped (the body is deterministic)"
+  },
+  "batching": "the cases of one seed sharing one wiring are the columns of run_batch (one column = one run, spike for spike)",
+  "deviations": [
+   {
+    "date": "2026-09-13",
+    "where": "section 5, SILENT in the LOCAL arm",
+    "preregistered": "SILENT 6 trials per arm; 'in SILENT-LOCAL the perturbed leg named for the case is driven at its standing rates'",
+    "implemented": "one SILENT (and one SILENT-SCRAMBLED) trial per tested leg and seed in LOCAL, the named leg driven at its standing rates; 108 trials in LOCAL instead of 84",
+    "why": "a single silent trial cannot drive the FeCO of three different legs; the sentence, not the count, is the experiment",
+    "both_readings": "the count is the only thing that changes; every D0 of the LOCAL arm is the leg's own baseline"
+   },
+   {
+    "date": "2026-09-13",
+    "where": "section 8, R0 'every other group's rate is constant'",
+    "preregistered": "every other group's rate is constant over the trial in the STANDING arm",
+    "implemented": "every group not on the perturbed leg is constant to 0.01 Hz; the perturbed leg's campaniform group follows the touch force, which R0 records as the named confound",
+    "why": "the protocol itself says the perturbed leg's touch force changes with the perturbation and is recorded; its campaniform rate is that force times 200 / 0.966",
+    "both_readings": "the perturbed leg's campaniform REST and HOLD rates are written next to the touch force so the strict reading can be applied"
+   },
+   {
+    "date": "2026-09-13",
+    "where": "section 8, R0 'every other group's rate is constant' (found in the apparatus smoke, one 0.4 s trial, before any protocol run)",
+    "preregistered": "every other group's rate is constant over the trial to 0.01 Hz",
+    "implemented": "R0.passed is the strict reading (every group off the perturbed leg constant to 0.01 Hz); R0.passed_excluding_contact is the same with the six campaniform (contact) groups left out; both are written, the arm's verdict is computed either way and the result says whether the strict reading voids it",
+    "why": "posing one knee changes the touch forces the constraint solver assigns to the OTHER claws by about 0.1 % (0.28 -> 0.28 dyn), which the encoding turns into 0.08 Hz on their campaniform groups; the clause was written for inputs that do not move, and the touch sensors are a property of the apparatus that only a run shows",
+    "both_readings": "R0.passed (strict) and R0.passed_excluding_contact, with every varying group and its span in Hz under R0.rows"
+   }
+  ]
+ },
+ "schedule": {
+  "rest_before_s": 0.3,
+  "ramp_s": 0.1,
+  "hold_s": 0.3,
+  "return_s": 0.1,
+  "rest_after_s": 0.3,
+  "amplitude_rad": 0.3141592653589793,
+  "dt_s": 0.01,
+  "windows_s": {
+   "REST": [
+    0.1,
+    0.3
+   ],
+   "RAMP": [
+    0.3,
+    0.4
+   ],
+   "HOLD": [
+    0.45,
+    0.7
+   ],
+   "POST": [
+    0.9,
+    1.1
+   ]
+  },
+  "n_steps": 110,
+  "marks_steps": [
+   30,
+   40,
+   70,
+   80
+  ]
+ },
+ "expected_rates": {
+  "knee_range": [
+   -1.35,
+   1.3
+  ],
+  "claw_rest": 111.69811320754717,
+  "claw_hold_EXT": 133.03723311872312,
+  "claw_hold_FLEX": 90.35899329637121,
+  "clubhook_ramp": 31.41592653589793
+ },
+ "provenance": {
+  "when": "2026-09-13T18:34:36",
+  "device": "cuda",
+  "brain_class": "FlyBrainGPU",
+  "v2_props": null,
+  "graph": "C:\\Users\\USER\\claude\\flybrain\\build\\graph.npz",
+  "graph_md5": "5f83b82b65e492e618fef332ebb26682",
+  "n_neurons": 165122,
+  "n_entries": 10228000,
+  "n_vnc": 22743,
+  "body": {
+   "kind": "kinematic: keyframe + one joint set + mj_forward, no mj_step",
+   "body": {
+    "model": "C:\\Users\\USER\\claude\\therealfly\\.venv312\\Lib\\site-packages\\flybody\\fruitfly\\assets\\floor.xml",
+    "mujoco": "3.13.0",
+    "mode": "force",
+    "timestep_s": 0.0001,
+    "substeps_per_10ms": 100,
+    "n_leg_actuators": 48,
+    "n_adhesion_actuators": 6,
+    "n_leg_joints": 66,
+    "na_activation_states": 0,
+    "activation_filter": "none (model as compiled; the coupling's 20 ms low-pass is the twitch)",
+    "floor_z_cm": -0.132,
+    "weight_dyn": 0.9659136612188053,
+    "camera": "track1",
+    "size": [
+     640,
+     480
+    ],
+    "forward_axis": "thorax +x (velocimeter x); left = thorax +y",
+    "pitch": "asin(R[2,0]) rad, nose-up positive",
+    "roll": "atan2(R[2,1], R[2,2]) rad, left-side-up positive"
+   }
+  },
+  "proprio": {
+   "n_groups": 30,
+   "n_cells": 400,
+   "constants": {
+    "rate_max_hz": 200.0,
+    "position_base_hz": 20.0,
+    "velocity_saturation_rad_s": 20.0,
+    "contact_saturation_dyn": 0.9659136612188053,
+    "contact_flag_load": 0.16666666666666666
+   }
+  },
+  "pools": {
+   "source": "C:\\Users\\USER\\claude\\therealfly\\build\\motor_map.json",
+   "md5": "4cf0d875b38f5fb246b97fbf5573a9b7",
+   "n_leg_motor_neurons": 381,
+   "knee": {
+    "T1L flexor": {
+     "n": 15,
+     "indices": [
+      147938,
+      148412,
+      150721,
+      154915,
+      155602,
+      155724,
+      156258,
+      156725,
+      157314,
+      157492,
+      158293,
+      158857,
+      159328,
+      161464,
+      164629
+     ]
+    },
+    "T1L extensor": {
+     "n": 2,
+     "indices": [
+      143259,
+      154980
+     ]
+    },
+    "T1R flexor": {
+     "n": 14,
+     "indices": [
+      150873,
+      156406,
+      157906,
+      158392,
+      158615,
+      158667,
+      161420,
+      164602,
+      164610,
+      164622,
+      164632,
+      164642,
+      164654,
+      164676
+     ]
+    },
+    "T1R extensor": {
+     "n": 2,
+     "indices": [
+      146023,
+      155213
+     ]
+    },
+    "T2L flexor": {
+     "n": 11,
+     "indices": [
+      144494,
+      150516,
+      156836,
+      157437,
+      158153,
+      158175,
+      158291,
+      158543,
+      160818,
+      162657,
+      164788
+     ]
+    },
+    "T2L extensor": {
+     "n": 2,
+     "indices": [
+      143464,
+      143700
+     ]
+    },
+    "T2R flexor": {
+     "n": 11,
+     "indices": [
+      146137,
+      146627,
+      147087,
+      152816,
+      155608,
+      157955,
+      159349,
+      160008,
+      160730,
+      161266,
+      164850
+     ]
+    },
+    "T2R extensor": {
+     "n": 2,
+     "indices": [
+      158546,
+      162677
+     ]
+    },
+    "T3L flexor": {
+     "n": 17,
+     "indices": [
+      145142,
+      146556,
+      156323,
+      157209,
+      158075,
+      158518,
+      158724,
+      161059,
+      162703,
+      162869,
+      164601,
+      164620,
+      164624,
+      164631,
+      164647,
+      164669,
+      164675
+     ]
+    },
+    "T3L extensor": {
+     "n": 2,
+     "indices": [
+      143252,
+      153153
+     ]
+    },
+    "T3R flexor": {
+     "n": 16,
+     "indices": [
+      144014,
+      145083,
+      149691,
+      153682,
+      158148,
+      158427,
+      158696,
+      161547,
+      161571,
+      164604,
+      164611,
+      164644,
+      164661,
+      164682,
+      164708,
+      164969
+     ]
+    },
+    "T3R extensor": {
+     "n": 2,
+     "indices": [
+      142911,
+      150738
+     ]
+    }
+   }
+  },
+  "seconds": 147.8,
+  "protocol_md5": "618cd086a1302ddb9a48d2305bfd98fc"
+ },
+ "deviations": [
+  {
+   "date": "2026-09-13",
+   "where": "section 5, SILENT in the LOCAL arm",
+   "preregistered": "SILENT 6 trials per arm; 'in SILENT-LOCAL the perturbed leg named for the case is driven at its standing rates'",
+   "implemented": "one SILENT (and one SILENT-SCRAMBLED) trial per tested leg and seed in LOCAL, the named leg driven at its standing rates; 108 trials in LOCAL instead of 84",
+   "why": "a single silent trial cannot drive the FeCO of three different legs; the sentence, not the count, is the experiment",
+   "both_readings": "the count is the only thing that changes; every D0 of the LOCAL arm is the leg's own baseline"
+  },
+  {
+   "date": "2026-09-13",
+   "where": "section 8, R0 'every other group's rate is constant'",
+   "preregistered": "every other group's rate is constant over the trial in the STANDING arm",
+   "implemented": "every group not on the perturbed leg is constant to 0.01 Hz; the perturbed leg's campaniform group follows the touch force, which R0 records as the named confound",
+   "why": "the protocol itself says the perturbed leg's touch force changes with the perturbation and is recorded; its campaniform rate is that force times 200 / 0.966",
+   "both_readings": "the perturbed leg's campaniform REST and HOLD rates are written next to the touch force so the strict reading can be applied"
+  },
+  {
+   "date": "2026-09-13",
+   "where": "section 8, R0 'every other group's rate is constant' (found in the apparatus smoke, one 0.4 s trial, before any protocol run)",
+   "preregistered": "every other group's rate is constant over the trial to 0.01 Hz",
+   "implemented": "R0.passed is the strict reading (every group off the perturbed leg constant to 0.01 Hz); R0.passed_excluding_contact is the same with the six campaniform (contact) groups left out; both are written, the arm's verdict is computed either way and the result says whether the strict reading voids it",
+   "why": "posing one knee changes the touch forces the constraint solver assigns to the OTHER claws by about 0.1 % (0.28 -> 0.28 dyn), which the encoding turns into 0.08 Hz on their campaniform groups; the clause was written for inputs that do not move, and the touch sensors are a property of the apparatus that only a run shows",
+   "both_readings": "R0.passed (strict) and R0.passed_excluding_contact, with every varying group and its span in Hz under R0.rows"
+  }
+ ],
+ "n_trials": 12
+}

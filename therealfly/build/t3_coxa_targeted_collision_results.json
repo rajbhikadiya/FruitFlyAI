@@ -1,0 +1,312 @@
+{
+  "original": {
+    "condition": "A - ORIGINAL COLLISIONS",
+    "records": [
+      {
+        "time_s": 0.0,
+        "contacts": 6,
+        "coxa_T3_left_angle": 0.0,
+        "coxa_T3_left_velocity": 0.0,
+        "coxa_T3_left_displacement": 0.0,
+        "coxa_T3_right_angle": 0.0,
+        "coxa_T3_right_velocity": 0.0,
+        "coxa_T3_right_displacement": 0.0
+      },
+      {
+        "time_s": 0.005,
+        "contacts": 12,
+        "coxa_T3_left_angle": -0.007134303208549595,
+        "coxa_T3_left_velocity": -6.200801183445973,
+        "coxa_T3_left_displacement": -0.007134303208549595,
+        "coxa_T3_right_angle": -0.002399381997728311,
+        "coxa_T3_right_velocity": -0.3198739621560953,
+        "coxa_T3_right_displacement": -0.002399381997728311
+      },
+      {
+        "time_s": 0.01,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.027889246029644446,
+        "coxa_T3_left_velocity": -3.473896897369343,
+        "coxa_T3_left_displacement": -0.027889246029644446,
+        "coxa_T3_right_angle": -0.018058621612311372,
+        "coxa_T3_right_velocity": -3.7634048179971793,
+        "coxa_T3_right_displacement": -0.018058621612311372
+      },
+      {
+        "time_s": 0.015000000000000001,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.046064100015606325,
+        "coxa_T3_left_velocity": -3.4304059990552047,
+        "coxa_T3_left_displacement": -0.046064100015606325,
+        "coxa_T3_right_angle": -0.03739183496701351,
+        "coxa_T3_right_velocity": -3.865776086413,
+        "coxa_T3_right_displacement": -0.03739183496701351
+      },
+      {
+        "time_s": 0.02,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.06248781367288662,
+        "coxa_T3_left_velocity": -2.9078376919598714,
+        "coxa_T3_left_displacement": -0.06248781367288662,
+        "coxa_T3_right_angle": -0.05530967589313119,
+        "coxa_T3_right_velocity": -3.3812942155433103,
+        "coxa_T3_right_displacement": -0.05530967589313119
+      },
+      {
+        "time_s": 0.025,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.07610541660598065,
+        "coxa_T3_left_velocity": -2.4576156198351495,
+        "coxa_T3_left_displacement": -0.07610541660598065,
+        "coxa_T3_right_angle": -0.07031079664955371,
+        "coxa_T3_right_velocity": -2.720810265144111,
+        "coxa_T3_right_displacement": -0.07031079664955371
+      },
+      {
+        "time_s": 0.030000000000000002,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.08581948499364749,
+        "coxa_T3_left_velocity": -1.4148676020799016,
+        "coxa_T3_left_displacement": -0.08581948499364749,
+        "coxa_T3_right_angle": -0.08089776340553978,
+        "coxa_T3_right_velocity": -1.6050765800621805,
+        "coxa_T3_right_displacement": -0.08089776340553978
+      },
+      {
+        "time_s": 0.035,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.09192749443177499,
+        "coxa_T3_left_velocity": -1.0198346742405806,
+        "coxa_T3_left_displacement": -0.09192749443177499,
+        "coxa_T3_right_angle": -0.08791643872558197,
+        "coxa_T3_right_velocity": -1.2103699792116507,
+        "coxa_T3_right_displacement": -0.08791643872558197
+      },
+      {
+        "time_s": 0.04,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.09597139157157636,
+        "coxa_T3_left_velocity": -0.6843368197057377,
+        "coxa_T3_left_displacement": -0.09597139157157636,
+        "coxa_T3_right_angle": -0.09282695977600942,
+        "coxa_T3_right_velocity": -0.951840700405663,
+        "coxa_T3_right_displacement": -0.09282695977600942
+      },
+      {
+        "time_s": 0.045000000000000005,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.09885508803361888,
+        "coxa_T3_left_velocity": -0.42233348960836836,
+        "coxa_T3_left_displacement": -0.09885508803361888,
+        "coxa_T3_right_angle": -0.09631710926026002,
+        "coxa_T3_right_velocity": -0.5889699038868037,
+        "coxa_T3_right_displacement": -0.09631710926026002
+      },
+      {
+        "time_s": 0.05,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.10067202596976454,
+        "coxa_T3_left_velocity": -0.2994305442703273,
+        "coxa_T3_left_displacement": -0.10067202596976454,
+        "coxa_T3_right_angle": -0.09878142510914711,
+        "coxa_T3_right_velocity": -0.42207487861804605,
+        "coxa_T3_right_displacement": -0.09878142510914711
+      },
+      {
+        "time_s": 0.055,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.10206443051628576,
+        "coxa_T3_left_velocity": -0.23632347004225895,
+        "coxa_T3_left_displacement": -0.10206443051628576,
+        "coxa_T3_right_angle": -0.10050658834230877,
+        "coxa_T3_right_velocity": -0.2803153996780019,
+        "coxa_T3_right_displacement": -0.10050658834230877
+      },
+      {
+        "time_s": 0.060000000000000005,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.10297969699929717,
+        "coxa_T3_left_velocity": -0.15025274889765278,
+        "coxa_T3_left_displacement": -0.10297969699929717,
+        "coxa_T3_right_angle": -0.10171065047475311,
+        "coxa_T3_right_velocity": -0.19608817414291424,
+        "coxa_T3_right_displacement": -0.10171065047475311
+      },
+      {
+        "time_s": 0.065,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.10339212334290579,
+        "coxa_T3_left_velocity": -0.057570879870082664,
+        "coxa_T3_left_displacement": -0.10339212334290579,
+        "coxa_T3_right_angle": -0.10256972885143673,
+        "coxa_T3_right_velocity": -0.13911069559294179,
+        "coxa_T3_right_displacement": -0.10256972885143673
+      },
+      {
+        "time_s": 0.07,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.10365304179669005,
+        "coxa_T3_left_velocity": -0.07332002810826994,
+        "coxa_T3_left_displacement": -0.10365304179669005,
+        "coxa_T3_right_angle": -0.1031575342794437,
+        "coxa_T3_right_velocity": -0.10551374262011151,
+        "coxa_T3_right_displacement": -0.1031575342794437
+      }
+    ]
+  },
+  "targeted": {
+    "condition": "B - T3 COXA / ABDOMEN 2 EXCLUDED",
+    "records": [
+      {
+        "time_s": 0.0,
+        "contacts": 6,
+        "coxa_T3_left_angle": 0.0,
+        "coxa_T3_left_velocity": 0.0,
+        "coxa_T3_left_displacement": 0.0,
+        "coxa_T3_right_angle": 0.0,
+        "coxa_T3_right_velocity": 0.0,
+        "coxa_T3_right_displacement": 0.0
+      },
+      {
+        "time_s": 0.005,
+        "contacts": 11,
+        "coxa_T3_left_angle": -0.005114658229438495,
+        "coxa_T3_left_velocity": -2.769031805451706,
+        "coxa_T3_left_displacement": -0.005114658229438495,
+        "coxa_T3_right_angle": -0.005093354621513084,
+        "coxa_T3_right_velocity": -2.6514231500295087,
+        "coxa_T3_right_displacement": -0.005093354621513084
+      },
+      {
+        "time_s": 0.01,
+        "contacts": 14,
+        "coxa_T3_left_angle": -0.034361368245301824,
+        "coxa_T3_left_velocity": -5.159636632499083,
+        "coxa_T3_left_displacement": -0.034361368245301824,
+        "coxa_T3_right_angle": -0.02176861422044824,
+        "coxa_T3_right_velocity": -5.414113890257218,
+        "coxa_T3_right_displacement": -0.02176861422044824
+      },
+      {
+        "time_s": 0.015000000000000001,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.05569080359010013,
+        "coxa_T3_left_velocity": -3.1101079232055002,
+        "coxa_T3_left_displacement": -0.05569080359010013,
+        "coxa_T3_right_angle": -0.043397618765738596,
+        "coxa_T3_right_velocity": -3.21576424849206,
+        "coxa_T3_right_displacement": -0.043397618765738596
+      },
+      {
+        "time_s": 0.02,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.06866361370340719,
+        "coxa_T3_left_velocity": -2.372736272002998,
+        "coxa_T3_left_displacement": -0.06866361370340719,
+        "coxa_T3_right_angle": -0.05676579260526157,
+        "coxa_T3_right_velocity": -2.4149541676792516,
+        "coxa_T3_right_displacement": -0.05676579260526157
+      },
+      {
+        "time_s": 0.025,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.07937798402064027,
+        "coxa_T3_left_velocity": -1.888541853999622,
+        "coxa_T3_left_displacement": -0.07937798402064027,
+        "coxa_T3_right_angle": -0.06794709017159978,
+        "coxa_T3_right_velocity": -2.037456231249643,
+        "coxa_T3_right_displacement": -0.06794709017159978
+      },
+      {
+        "time_s": 0.030000000000000002,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.08778641610803684,
+        "coxa_T3_left_velocity": -1.4560150163571797,
+        "coxa_T3_left_displacement": -0.08778641610803684,
+        "coxa_T3_right_angle": -0.07681437951648315,
+        "coxa_T3_right_velocity": -1.5322114228211812,
+        "coxa_T3_right_displacement": -0.07681437951648315
+      },
+      {
+        "time_s": 0.035,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.09399121122387634,
+        "coxa_T3_left_velocity": -1.0724188520586333,
+        "coxa_T3_left_displacement": -0.09399121122387634,
+        "coxa_T3_right_angle": -0.08343875594740832,
+        "coxa_T3_right_velocity": -1.1621941603915344,
+        "coxa_T3_right_displacement": -0.08343875594740832
+      },
+      {
+        "time_s": 0.04,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.09889650806652042,
+        "coxa_T3_left_velocity": -0.877311444082103,
+        "coxa_T3_left_displacement": -0.09889650806652042,
+        "coxa_T3_right_angle": -0.08784650778049627,
+        "coxa_T3_right_velocity": -0.7495175893862058,
+        "coxa_T3_right_displacement": -0.08784650778049627
+      },
+      {
+        "time_s": 0.045000000000000005,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10232786835000321,
+        "coxa_T3_left_velocity": -0.56363294583125,
+        "coxa_T3_left_displacement": -0.10232786835000321,
+        "coxa_T3_right_angle": -0.09147533717865387,
+        "coxa_T3_right_velocity": -0.669969080952852,
+        "coxa_T3_right_displacement": -0.09147533717865387
+      },
+      {
+        "time_s": 0.05,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10459646207680312,
+        "coxa_T3_left_velocity": -0.3853221025417995,
+        "coxa_T3_left_displacement": -0.10459646207680312,
+        "coxa_T3_right_angle": -0.09420303177044981,
+        "coxa_T3_right_velocity": -0.40291788212082724,
+        "coxa_T3_right_displacement": -0.09420303177044981
+      },
+      {
+        "time_s": 0.055,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10608642822468932,
+        "coxa_T3_left_velocity": -0.23557642371211726,
+        "coxa_T3_left_displacement": -0.10608642822468932,
+        "coxa_T3_right_angle": -0.09599031760830677,
+        "coxa_T3_right_velocity": -0.31150683614314895,
+        "coxa_T3_right_displacement": -0.09599031760830677
+      },
+      {
+        "time_s": 0.060000000000000005,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10701956615518676,
+        "coxa_T3_left_velocity": -0.21311934381792236,
+        "coxa_T3_left_displacement": -0.10701956615518676,
+        "coxa_T3_right_angle": -0.09753400598915532,
+        "coxa_T3_right_velocity": -0.2930897698467879,
+        "coxa_T3_right_displacement": -0.09753400598915532
+      },
+      {
+        "time_s": 0.065,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10788699217720554,
+        "coxa_T3_left_velocity": -0.13479159574462987,
+        "coxa_T3_left_displacement": -0.10788699217720554,
+        "coxa_T3_right_angle": -0.09876433114006627,
+        "coxa_T3_right_velocity": -0.2094461516269956,
+        "coxa_T3_right_displacement": -0.09876433114006627
+      },
+      {
+        "time_s": 0.07,
+        "contacts": 15,
+        "coxa_T3_left_angle": -0.10841330516826134,
+        "coxa_T3_left_velocity": -0.08881946337600989,
+        "coxa_T3_left_displacement": -0.10841330516826134,
+        "coxa_T3_right_angle": -0.09967202580503089,
+        "coxa_T3_right_velocity": -0.14821184962526143,
+        "coxa_T3_right_displacement": -0.09967202580503089
+      }
+    ]
+  }
+}

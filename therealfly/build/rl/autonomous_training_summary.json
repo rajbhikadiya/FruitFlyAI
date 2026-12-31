@@ -1,0 +1,54 @@
+{
+  "walk": {
+    "task": "walk",
+    "trained_at": "2026-12-12T12:48:33",
+    "algorithm": "Rank-Transformed Sparse Connectome ES+Adam",
+    "iterations": 36,
+    "total_sim_steps": 72052,
+    "wall_seconds": 768.59,
+    "n_bio_neurons": 1122,
+    "n_bio_synapses": 13816,
+    "before": {
+      "episodes": 4,
+      "mean_return": 44.47,
+      "mean_duration_s": 1.5,
+      "mean_height_cm": 0.1042,
+      "mean_flowers": 0.0,
+      "survived_full_count": 4
+    },
+    "after": {
+      "episodes": 4,
+      "mean_return": 14.879,
+      "mean_duration_s": 0.958,
+      "mean_height_cm": 0.1214,
+      "mean_flowers": 0.0,
+      "survived_full_count": 0
+    }
+  },
+  "fly": {
+    "task": "fly",
+    "trained_at": "2026-12-12T12:53:41",
+    "algorithm": "Rank-Transformed Sparse Connectome ES+Adam",
+    "iterations": 30,
+    "total_sim_steps": 44940,
+    "wall_seconds": 238.94,
+    "n_bio_neurons": 1122,
+    "n_bio_synapses": 13816,
+    "before": {
+      "episodes": 4,
+      "mean_return": 31.129,
+      "mean_duration_s": 0.038,
+      "mean_height_cm": 0.8596,
+      "mean_flowers": 0.0,
+      "survived_full_count": 0
+    },
+    "after": {
+      "episodes": 4,
+      "mean_return": 109.349,
+      "mean_duration_s": 0.156,
+      "mean_height_cm": 1.1188,
+      "mean_flowers": 0.5,
+      "survived_full_count": 0
+    }
+  }
+}

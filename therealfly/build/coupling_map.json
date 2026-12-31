@@ -1,0 +1,2941 @@
+{
+ "constants": {
+  "K": 1.0,
+  "lif_ceiling_hz_MEASURED": 454.5454545454545,
+  "rate_scale_hz": 450.0,
+  "sign_default": 1.0,
+  "signs_overridden": {
+   "coxa_T1_left": 1.0,
+   "coxa_T1_right": 1.0,
+   "coxa_T2_left": 1.0,
+   "coxa_T2_right": 1.0,
+   "coxa_twist_T1_left": 1.0,
+   "coxa_twist_T1_right": 1.0,
+   "coxa_twist_T2_left": 1.0,
+   "coxa_twist_T2_right": 1.0,
+   "coxa_twist_T3_left": 1.0,
+   "coxa_twist_T3_right": 1.0,
+   "femur_T1_left": -1.0,
+   "femur_T1_right": -1.0,
+   "femur_T2_left": -1.0,
+   "femur_T2_right": -1.0,
+   "femur_T3_left": -1.0,
+   "femur_T3_right": -1.0,
+   "tarsus_T1_left": -1.0,
+   "tarsus_T1_right": -1.0,
+   "tarsus_T2_left": -1.0,
+   "tarsus_T2_right": -1.0,
+   "tarsus_T3_left": -1.0,
+   "tarsus_T3_right": -1.0,
+   "tibia_T1_left": -1.0,
+   "tibia_T1_right": -1.0,
+   "tibia_T2_left": -1.0,
+   "tibia_T2_right": -1.0,
+   "tibia_T3_left": -1.0,
+   "tibia_T3_right": -1.0
+  },
+  "signs_source": "C:\\FruitFlyAI\\therealfly\\build\\sign_map.json",
+  "signs_unmeasured": [
+   "adhere_claw_T1_left",
+   "adhere_claw_T1_right",
+   "adhere_claw_T2_left",
+   "adhere_claw_T2_right",
+   "adhere_claw_T3_left",
+   "adhere_claw_T3_right",
+   "coxa_T3_left",
+   "coxa_T3_right",
+   "coxa_abduct_T1_left",
+   "coxa_abduct_T1_right",
+   "coxa_abduct_T2_left",
+   "coxa_abduct_T2_right",
+   "coxa_abduct_T3_left",
+   "coxa_abduct_T3_right",
+   "femur_twist_T1_left",
+   "femur_twist_T1_right",
+   "femur_twist_T2_left",
+   "femur_twist_T2_right",
+   "femur_twist_T3_left",
+   "femur_twist_T3_right"
+  ],
+  "tau_s": 0.02
+ },
+ "conventions": {
+  "CHOSEN": "the rules, the constants, the sign placeholder where no sign is assignable, the joint-type table",
+  "MEASURED": "pools, indices, confidences and counts come from the stage-0 map; ranges and rest from the body; the signs from the pulse and proxy measurements of body/signs.py",
+  "confidence": "min of the rule's confidence and the weakest neuron confidence in its pools",
+  "ctrl_norm": "clip(K * (r_plus - r_minus) / rate_scale_hz, -1, 1); r = pool-mean Hz over one physics step; a missing pool is 0 Hz",
+  "low_pass": "u += (1 - exp(-dt/tau)) * (ctrl_norm - u), exact first order, tau_s",
+  "mode": "paired: two pools; single: one pool against rest; unmapped: never driven",
+  "plus": "flexor pool, or the named sub-pool; ctrl = sign * ctrl_norm, sign measured per actuator by body/signs.py (build/sign_map.json) where assignable, else the +1 placeholder listed under signs_unmeasured",
+  "range": "ctrl = rest + u*(hi-rest) for u >= 0, rest + u*(rest-lo) for u < 0; zero drive holds rest"
+ },
+ "joints": [
+  {
+   "actuator": "adhere_claw_T1_left",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T1_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T1",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 8,
+   "plus": "T1L:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "adhere_claw_T1_right",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T1_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T1",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 7,
+   "plus": "T1R:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "adhere_claw_T2_left",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T2_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T2",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 6,
+   "plus": "T2L:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "adhere_claw_T2_right",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T2_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T2",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 6,
+   "plus": "T2R:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "adhere_claw_T3_left",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T3_left",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T3",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 8,
+   "plus": "T3L:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "adhere_claw_T3_right",
+   "confidence": "low",
+   "ctrl_range": [
+    0.0,
+    1.0
+   ],
+   "dof": "adhesion",
+   "joint": "claw_T3_right",
+   "joint_type": "pretarsus (long tendon)",
+   "leg": "T3",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 7,
+   "plus": "T3R:pretarsus (long tendon):long tendon",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_T1_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1L:thorax-coxa:remotor / abductor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 4,
+   "plus": "T1L:thorax-coxa:promotor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_T1_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1R:thorax-coxa:remotor / abductor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 4,
+   "plus": "T1R:thorax-coxa:promotor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_T2_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2L:thorax-coxa:remotor / abductor",
+   "mode": "single",
+   "n_minus": 3,
+   "n_plus": 0,
+   "plus": null,
+   "reason": "one pool only (minus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_T2_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2R:thorax-coxa:remotor / abductor",
+   "mode": "single",
+   "n_minus": 3,
+   "n_plus": 0,
+   "plus": null,
+   "reason": "one pool only (minus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_T3_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3L:thorax-coxa:remotor / abductor",
+   "mode": "single",
+   "n_minus": 2,
+   "n_plus": 0,
+   "plus": null,
+   "reason": "one pool only (minus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_T3_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "coxa_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3R:thorax-coxa:remotor / abductor",
+   "mode": "single",
+   "n_minus": 2,
+   "n_plus": 0,
+   "plus": null,
+   "reason": "one pool only (minus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T1_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1L:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 2,
+   "plus": "T1L:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T1_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1R:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 2,
+   "plus": "T1R:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T2_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2L:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 3,
+   "plus": "T2L:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T2_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2R:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 3,
+   "plus": "T2R:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T3_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3L:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 2,
+   "plus": "T3L:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_abduct_T3_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "abduct",
+   "joint": "coxa_abduct_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3R:thorax-coxa:adductor",
+   "mode": "paired",
+   "n_minus": 1,
+   "n_plus": 2,
+   "plus": "T3R:thorax-coxa:remotor / abductor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "coxa_twist_T1_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T1_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1L:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 4,
+   "n_plus": 2,
+   "plus": "T1L:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_twist_T1_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T1_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T1",
+   "minus": "T1R:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 2,
+   "plus": "T1R:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_twist_T2_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T2_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2L:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 4,
+   "n_plus": 2,
+   "plus": "T2L:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_twist_T2_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T2_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T2",
+   "minus": "T2R:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 4,
+   "n_plus": 2,
+   "plus": "T2R:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_twist_T3_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T3_left",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3L:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 4,
+   "n_plus": 2,
+   "plus": "T3L:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "coxa_twist_T3_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "coxa_twist_T3_right",
+   "joint_type": "thorax-coxa",
+   "leg": "T3",
+   "minus": "T3R:thorax-coxa:posterior rotator",
+   "mode": "paired",
+   "n_minus": 4,
+   "n_plus": 2,
+   "plus": "T3R:thorax-coxa:anterior rotator",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "medium",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T1_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T1_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T1",
+   "minus": "T1L:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 8,
+   "n_plus": 11,
+   "plus": "T1L:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T1_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T1_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T1",
+   "minus": "T1R:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 8,
+   "n_plus": 10,
+   "plus": "T1R:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T2_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T2_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T2",
+   "minus": "T2L:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 5,
+   "n_plus": 9,
+   "plus": "T2L:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T2_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T2_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T2",
+   "minus": "T2R:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 5,
+   "n_plus": 9,
+   "plus": "T2R:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T3_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T3_left",
+   "joint_type": "coxa-trochanter",
+   "leg": "T3",
+   "minus": "T3L:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 5,
+   "n_plus": 9,
+   "plus": "T3L:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_T3_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "femur_T3_right",
+   "joint_type": "coxa-trochanter",
+   "leg": "T3",
+   "minus": "T3R:coxa-trochanter:extensor",
+   "mode": "paired",
+   "n_minus": 6,
+   "n_plus": 9,
+   "plus": "T3R:coxa-trochanter:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "femur_twist_T1_left",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T1_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T1",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 4,
+   "plus": "T1L:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T1_right",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T1_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T1",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 6,
+   "plus": "T1R:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T2_left",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T2_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T2",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 3,
+   "plus": "T2L:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T2_right",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T2_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T2",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 3,
+   "plus": "T2R:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T3_left",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T3_left",
+   "joint_type": "trochanter-femur",
+   "leg": "T3",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 2,
+   "plus": "T3L:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "L",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "femur_twist_T3_right",
+   "confidence": "low",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "twist",
+   "joint": "femur_twist_T3_right",
+   "joint_type": "trochanter-femur",
+   "leg": "T3",
+   "minus": null,
+   "mode": "single",
+   "n_minus": 0,
+   "n_plus": 2,
+   "plus": "T3R:trochanter-femur:femur reductor",
+   "reason": "one pool only (plus); driven against rest 0",
+   "rest": 0.0,
+   "rule": "sub-pool by muscle name",
+   "rule_confidence": "low",
+   "side": "R",
+   "sign": 1.0,
+   "sign_source": "placeholder"
+  },
+  {
+   "actuator": "tarsus_T1_left",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tarsus_T1_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T1",
+   "minus": "T1L:tibia-tarsus:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 5,
+   "plus": "T1L:tibia-tarsus:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tarsus_T1_right",
+   "confidence": "medium",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tarsus_T1_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T1",
+   "minus": "T1R:tibia-tarsus:extensor",
+   "mode": "paired",
+   "n_minus": 3,
+   "n_plus": 4,
+   "plus": "T1R:tibia-tarsus:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T1_left",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T1_left",
+   "joint_type": "femur-tibia",
+   "leg": "T1",
+   "minus": "T1L:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 15,
+   "plus": "T1L:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T1_right",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T1_right",
+   "joint_type": "femur-tibia",
+   "leg": "T1",
+   "minus": "T1R:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 14,
+   "plus": "T1R:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T2_left",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T2_left",
+   "joint_type": "femur-tibia",
+   "leg": "T2",
+   "minus": "T2L:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 11,
+   "plus": "T2L:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T2_right",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T2_right",
+   "joint_type": "femur-tibia",
+   "leg": "T2",
+   "minus": "T2R:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 11,
+   "plus": "T2R:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T3_left",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T3_left",
+   "joint_type": "femur-tibia",
+   "leg": "T3",
+   "minus": "T3L:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 17,
+   "plus": "T3L:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "L",
+   "sign": -1.0,
+   "sign_source": "measured"
+  },
+  {
+   "actuator": "tibia_T3_right",
+   "confidence": "high",
+   "ctrl_range": [
+    -1.0,
+    1.0
+   ],
+   "dof": "extend",
+   "joint": "tibia_T3_right",
+   "joint_type": "femur-tibia",
+   "leg": "T3",
+   "minus": "T3R:femur-tibia:extensor",
+   "mode": "paired",
+   "n_minus": 2,
+   "n_plus": 16,
+   "plus": "T3R:femur-tibia:flexor",
+   "reason": "",
+   "rest": 0.0,
+   "rule": "flexor-extensor by muscle_group",
+   "rule_confidence": "high",
+   "side": "R",
+   "sign": -1.0,
+   "sign_source": "measured"
+  }
+ ],
+ "module": "body/coupling.py",
+ "motor_neurons_unused": {
+  "by_reason": {
+   "no muscle name in the annotations (code only or untyped)": 53
+  },
+  "indices": [
+   142956,
+   143049,
+   143728,
+   143786,
+   143890,
+   144086,
+   144233,
+   144821,
+   145094,
+   145405,
+   145878,
+   146494,
+   148408,
+   148610,
+   149996,
+   151708,
+   153107,
+   154729,
+   155468,
+   155786,
+   156694,
+   157679,
+   157691,
+   157881,
+   157977,
+   157989,
+   158049,
+   158440,
+   158791,
+   158866,
+   158885,
+   158920,
+   159253,
+   159417,
+   159538,
+   160009,
+   160116,
+   160191,
+   160590,
+   160604,
+   163025,
+   163079,
+   164615,
+   164630,
+   164640,
+   164645,
+   164660,
+   164677,
+   164678,
+   164686,
+   164727,
+   164806,
+   164848
+  ],
+  "n": 53
+ },
+ "pools": {
+  "T1L:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 6,
+    "medium": 2
+   },
+   "indices": [
+    144049,
+    144538,
+    144687,
+    145217,
+    145351,
+    146190,
+    147228,
+    149040
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T1L:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 8,
+   "side": "L"
+  },
+  "T1L:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 11
+   },
+   "indices": [
+    151305,
+    154353,
+    156881,
+    157849,
+    158106,
+    158122,
+    158475,
+    161399,
+    161783,
+    164791,
+    164805
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T1L:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 11,
+   "side": "L"
+  },
+  "T1L:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143259,
+    154980
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T1L:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T1L:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 15
+   },
+   "indices": [
+    147938,
+    148412,
+    150721,
+    154915,
+    155602,
+    155724,
+    156258,
+    156725,
+    157314,
+    157492,
+    158293,
+    158857,
+    159328,
+    161464,
+    164629
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T1L:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 15,
+   "side": "L"
+  },
+  "T1L:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 8
+   },
+   "indices": [
+    146864,
+    156965,
+    157963,
+    157968,
+    157991,
+    161591,
+    161843,
+    164720
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T1L:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T1",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 8,
+   "side": "L"
+  },
+  "T1L:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    153568
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1L:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T1",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "L"
+  },
+  "T1L:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    148218,
+    162458
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1L:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T1",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T1L:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    144222,
+    146498,
+    149652,
+    164685
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1L:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T1",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 4,
+   "side": "L"
+  },
+  "T1L:thorax-coxa:promotor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    142836,
+    143654,
+    148512,
+    162856
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1L:thorax-coxa:promotor",
+   "label": "promotor",
+   "leg": "T1",
+   "muscles": [
+    "tergopleural promotor / pleural promotor"
+   ],
+   "n": 4,
+   "side": "L"
+  },
+  "T1L:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    144657,
+    145652
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1L:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T1",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T1L:tibia-tarsus:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 2
+   },
+   "indices": [
+    151228,
+    164626
+   ],
+   "joint_type": "tibia-tarsus",
+   "key": "T1L:tibia-tarsus:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "tarsus levator"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T1L:tibia-tarsus:flexor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 5
+   },
+   "indices": [
+    156498,
+    157269,
+    164697,
+    164725,
+    164766
+   ],
+   "joint_type": "tibia-tarsus",
+   "key": "T1L:tibia-tarsus:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "tarsus depressor"
+   ],
+   "n": 5,
+   "side": "L"
+  },
+  "T1L:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    146571,
+    147111,
+    152467,
+    154103
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T1L:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T1",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 4,
+   "side": "L"
+  },
+  "T1R:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 6,
+    "medium": 2
+   },
+   "indices": [
+    143581,
+    145568,
+    146511,
+    156301,
+    157103,
+    158670,
+    161362,
+    162567
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T1R:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 8,
+   "side": "R"
+  },
+  "T1R:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 10
+   },
+   "indices": [
+    149013,
+    155875,
+    156489,
+    157046,
+    157561,
+    157697,
+    159230,
+    162321,
+    164683,
+    164687
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T1R:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 10,
+   "side": "R"
+  },
+  "T1R:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    146023,
+    155213
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T1R:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T1R:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 14
+   },
+   "indices": [
+    150873,
+    156406,
+    157906,
+    158392,
+    158615,
+    158667,
+    161420,
+    164602,
+    164610,
+    164622,
+    164632,
+    164642,
+    164654,
+    164676
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T1R:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 14,
+   "side": "R"
+  },
+  "T1R:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 7
+   },
+   "indices": [
+    158527,
+    158829,
+    162558,
+    164605,
+    164607,
+    164673,
+    164952
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T1R:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T1",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 7,
+   "side": "R"
+  },
+  "T1R:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    155349
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1R:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T1",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "R"
+  },
+  "T1R:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143884,
+    144225
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1R:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T1",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T1R:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    146951,
+    149136
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1R:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T1",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T1R:thorax-coxa:promotor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    144158,
+    144338,
+    147231,
+    151224
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1R:thorax-coxa:promotor",
+   "label": "promotor",
+   "leg": "T1",
+   "muscles": [
+    "tergopleural promotor / pleural promotor"
+   ],
+   "n": 4,
+   "side": "R"
+  },
+  "T1R:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    145278,
+    146868
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T1R:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T1",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T1R:tibia-tarsus:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 3
+   },
+   "indices": [
+    156216,
+    157553,
+    157751
+   ],
+   "joint_type": "tibia-tarsus",
+   "key": "T1R:tibia-tarsus:extensor",
+   "label": "extensor",
+   "leg": "T1",
+   "muscles": [
+    "tarsus levator"
+   ],
+   "n": 3,
+   "side": "R"
+  },
+  "T1R:tibia-tarsus:flexor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 4
+   },
+   "indices": [
+    158308,
+    164672,
+    164694,
+    164739
+   ],
+   "joint_type": "tibia-tarsus",
+   "key": "T1R:tibia-tarsus:flexor",
+   "label": "flexor",
+   "leg": "T1",
+   "muscles": [
+    "tarsus depressor"
+   ],
+   "n": 4,
+   "side": "R"
+  },
+  "T1R:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 6
+   },
+   "indices": [
+    145673,
+    148197,
+    152104,
+    153634,
+    156464,
+    158647
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T1R:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T1",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 6,
+   "side": "R"
+  },
+  "T2L:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 3,
+    "medium": 2
+   },
+   "indices": [
+    144578,
+    147006,
+    153788,
+    159777,
+    161187
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T2L:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T2",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 5,
+   "side": "L"
+  },
+  "T2L:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 9
+   },
+   "indices": [
+    143231,
+    144450,
+    145672,
+    157867,
+    159287,
+    159288,
+    159454,
+    162659,
+    164726
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T2L:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T2",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 9,
+   "side": "L"
+  },
+  "T2L:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143464,
+    143700
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T2L:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T2",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T2L:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 11
+   },
+   "indices": [
+    144494,
+    150516,
+    156836,
+    157437,
+    158153,
+    158175,
+    158291,
+    158543,
+    160818,
+    162657,
+    164788
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T2L:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T2",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 11,
+   "side": "L"
+  },
+  "T2L:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 6
+   },
+   "indices": [
+    149101,
+    153663,
+    158227,
+    158305,
+    158385,
+    160611
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T2L:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T2",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 6,
+   "side": "L"
+  },
+  "T2L:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    155465
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2L:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T2",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "L"
+  },
+  "T2L:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    158604,
+    159489
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2L:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T2",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T2L:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    144111,
+    145207,
+    145573,
+    164763
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2L:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T2",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 4,
+   "side": "L"
+  },
+  "T2L:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 3
+   },
+   "indices": [
+    143189,
+    159087,
+    160070
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2L:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T2",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 3,
+   "side": "L"
+  },
+  "T2L:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 3
+   },
+   "indices": [
+    145834,
+    157722,
+    164719
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T2L:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T2",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 3,
+   "side": "L"
+  },
+  "T2R:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 3,
+    "medium": 2
+   },
+   "indices": [
+    144918,
+    147606,
+    154698,
+    158692,
+    158812
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T2R:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T2",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 5,
+   "side": "R"
+  },
+  "T2R:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 9
+   },
+   "indices": [
+    143566,
+    143567,
+    151369,
+    156514,
+    157244,
+    158204,
+    158858,
+    161523,
+    162556
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T2R:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T2",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 9,
+   "side": "R"
+  },
+  "T2R:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    158546,
+    162677
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T2R:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T2",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T2R:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 11
+   },
+   "indices": [
+    146137,
+    146627,
+    147087,
+    152816,
+    155608,
+    157955,
+    159349,
+    160008,
+    160730,
+    161266,
+    164850
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T2R:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T2",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 11,
+   "side": "R"
+  },
+  "T2R:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 6
+   },
+   "indices": [
+    145437,
+    153087,
+    158258,
+    158788,
+    160085,
+    161011
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T2R:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T2",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 6,
+   "side": "R"
+  },
+  "T2R:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    161306
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2R:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T2",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "R"
+  },
+  "T2R:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    144149,
+    144246
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2R:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T2",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T2R:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    143498,
+    144107,
+    144664,
+    157163
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2R:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T2",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 4,
+   "side": "R"
+  },
+  "T2R:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 3
+   },
+   "indices": [
+    143362,
+    145416,
+    159157
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T2R:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T2",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 3,
+   "side": "R"
+  },
+  "T2R:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 3
+   },
+   "indices": [
+    157927,
+    158100,
+    159968
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T2R:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T2",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 3,
+   "side": "R"
+  },
+  "T3L:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 2,
+    "medium": 3
+   },
+   "indices": [
+    143160,
+    143421,
+    146233,
+    158478,
+    158702
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T3L:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T3",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 5,
+   "side": "L"
+  },
+  "T3L:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 9
+   },
+   "indices": [
+    150462,
+    157813,
+    158923,
+    164612,
+    164637,
+    164657,
+    164670,
+    164730,
+    164780
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T3L:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T3",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 9,
+   "side": "L"
+  },
+  "T3L:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143252,
+    153153
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T3L:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T3",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T3L:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 17
+   },
+   "indices": [
+    145142,
+    146556,
+    156323,
+    157209,
+    158075,
+    158518,
+    158724,
+    161059,
+    162703,
+    162869,
+    164601,
+    164620,
+    164624,
+    164631,
+    164647,
+    164669,
+    164675
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T3L:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T3",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 17,
+   "side": "L"
+  },
+  "T3L:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 8
+   },
+   "indices": [
+    155085,
+    158128,
+    158183,
+    158820,
+    158821,
+    158911,
+    162123,
+    164619
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T3L:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T3",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 8,
+   "side": "L"
+  },
+  "T3L:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    159664
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3L:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T3",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "L"
+  },
+  "T3L:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143949,
+    144439
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3L:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T3",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T3L:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    143901,
+    144071,
+    144997,
+    156887
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3L:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T3",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 4,
+   "side": "L"
+  },
+  "T3L:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    142922,
+    159019
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3L:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T3",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T3L:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143222,
+    157619
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T3L:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T3",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 2,
+   "side": "L"
+  },
+  "T3R:coxa-trochanter:extensor": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "high": 3,
+    "medium": 3
+   },
+   "indices": [
+    143589,
+    143635,
+    143815,
+    149491,
+    160152,
+    160211
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T3R:coxa-trochanter:extensor",
+   "label": "extensor",
+   "leg": "T3",
+   "muscles": [
+    "sternotrochanter",
+    "tergotrochanter",
+    "trochanter extensor"
+   ],
+   "n": 6,
+   "side": "R"
+  },
+  "T3R:coxa-trochanter:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 9
+   },
+   "indices": [
+    144076,
+    148816,
+    155420,
+    160126,
+    160245,
+    162339,
+    164623,
+    164625,
+    164752
+   ],
+   "joint_type": "coxa-trochanter",
+   "key": "T3R:coxa-trochanter:flexor",
+   "label": "flexor",
+   "leg": "T3",
+   "muscles": [
+    "accessory trochanter flexor",
+    "trochanter flexor"
+   ],
+   "n": 9,
+   "side": "R"
+  },
+  "T3R:femur-tibia:extensor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    142911,
+    150738
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T3R:femur-tibia:extensor",
+   "label": "extensor",
+   "leg": "T3",
+   "muscles": [
+    "tibia extensor"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T3R:femur-tibia:flexor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 16
+   },
+   "indices": [
+    144014,
+    145083,
+    149691,
+    153682,
+    158148,
+    158427,
+    158696,
+    161547,
+    161571,
+    164604,
+    164611,
+    164644,
+    164661,
+    164682,
+    164708,
+    164969
+   ],
+   "joint_type": "femur-tibia",
+   "key": "T3R:femur-tibia:flexor",
+   "label": "flexor",
+   "leg": "T3",
+   "muscles": [
+    "accessory tibia flexor",
+    "tibia flexor"
+   ],
+   "n": 16,
+   "side": "R"
+  },
+  "T3R:pretarsus (long tendon):long tendon": {
+   "confidence": "medium",
+   "confidence_counts": {
+    "medium": 7
+   },
+   "indices": [
+    146412,
+    154806,
+    157875,
+    162335,
+    164621,
+    164649,
+    164662
+   ],
+   "joint_type": "pretarsus (long tendon)",
+   "key": "T3R:pretarsus (long tendon):long tendon",
+   "label": "long tendon",
+   "leg": "T3",
+   "muscles": [
+    "long tendon muscle (segment unresolved)",
+    "long tendon muscle 1 (in tibia)",
+    "long tendon muscle 2 (in femur)"
+   ],
+   "n": 7,
+   "side": "R"
+  },
+  "T3R:thorax-coxa:adductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 1
+   },
+   "indices": [
+    148997
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3R:thorax-coxa:adductor",
+   "label": "adductor",
+   "leg": "T3",
+   "muscles": [
+    "sternal adductor"
+   ],
+   "n": 1,
+   "side": "R"
+  },
+  "T3R:thorax-coxa:anterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    143020,
+    160329
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3R:thorax-coxa:anterior rotator",
+   "label": "anterior rotator",
+   "leg": "T3",
+   "muscles": [
+    "sternal anterior rotator"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T3R:thorax-coxa:posterior rotator": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 4
+   },
+   "indices": [
+    159477,
+    159478,
+    160551,
+    164710
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3R:thorax-coxa:posterior rotator",
+   "label": "posterior rotator",
+   "leg": "T3",
+   "muscles": [
+    "sternal posterior rotator"
+   ],
+   "n": 4,
+   "side": "R"
+  },
+  "T3R:thorax-coxa:remotor / abductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    142999,
+    143200
+   ],
+   "joint_type": "thorax-coxa",
+   "key": "T3R:thorax-coxa:remotor / abductor",
+   "label": "remotor / abductor",
+   "leg": "T3",
+   "muscles": [
+    "pleural remotor / abductor"
+   ],
+   "n": 2,
+   "side": "R"
+  },
+  "T3R:trochanter-femur:femur reductor": {
+   "confidence": "high",
+   "confidence_counts": {
+    "high": 2
+   },
+   "indices": [
+    144056,
+    159225
+   ],
+   "joint_type": "trochanter-femur",
+   "key": "T3R:trochanter-femur:femur reductor",
+   "label": "femur reductor",
+   "leg": "T3",
+   "muscles": [
+    "femur reductor"
+   ],
+   "n": 2,
+   "side": "R"
+  }
+ },
+ "provenance": {
+  "motor_map": "C:\\FruitFlyAI\\therealfly\\build\\motor_map.json",
+  "motor_map_md5": "257afbc32939aa091cfd25c46891a122",
+  "motor_map_provenance": {
+   "annotations": "C:\\FruitFlyAI\\flybrain\\data\\body-annotations.feather",
+   "annotations_md5": "50a7718770c57220f160ba4f431ab89e",
+   "graph": "C:\\FruitFlyAI\\flybrain\\build\\graph.npz",
+   "graph_md5": "80785b22594b477fcb0439d864693f60",
+   "n_neurons_in_graph": 165122,
+   "nomenclature": "Azevedo et al. 2024 (Nature 631:360); Cheong et al. 2024 (eLife, MANC premotor circuits)"
+  },
+  "n_leg_motor_neurons": 381,
+  "n_motor_neurons": 708
+ },
+ "rules": {
+  "body_joint_type": [
+   {
+    "dof": "abduct",
+    "joint_type": "thorax-coxa",
+    "segment": "coxa"
+   },
+   {
+    "dof": "twist",
+    "joint_type": "thorax-coxa",
+    "segment": "coxa"
+   },
+   {
+    "dof": "extend",
+    "joint_type": "thorax-coxa",
+    "segment": "coxa"
+   },
+   {
+    "dof": "twist",
+    "joint_type": "trochanter-femur",
+    "segment": "femur"
+   },
+   {
+    "dof": "extend",
+    "joint_type": "coxa-trochanter",
+    "segment": "femur"
+   },
+   {
+    "dof": "extend",
+    "joint_type": "femur-tibia",
+    "segment": "tibia"
+   },
+   {
+    "dof": "extend",
+    "joint_type": "tibia-tarsus",
+    "segment": "tarsus"
+   },
+   {
+    "dof": "tendon",
+    "joint_type": "none",
+    "segment": "tarsus2"
+   },
+   {
+    "dof": "adhesion",
+    "joint_type": "pretarsus (long tendon)",
+    "segment": "claw"
+   }
+  ],
+  "extend": {
+   "confidence": "high",
+   "minus": "muscle_group == extensor",
+   "plus": "muscle_group == flexor"
+  },
+  "subpools": [
+   {
+    "confidence": "medium",
+    "dof": "extend",
+    "joint_type": "thorax-coxa",
+    "minus": "remotor / abductor",
+    "plus": "promotor",
+    "why": "the coxa's extend axis is its swing; the promotor swings it forward, the remotor back"
+   },
+   {
+    "confidence": "medium",
+    "dof": "abduct",
+    "joint_type": "thorax-coxa",
+    "minus": "adductor",
+    "plus": "remotor / abductor",
+    "why": "the remotor/abductor pool is shared with the swing axis (one muscle, two model dofs, one pool key)"
+   },
+   {
+    "confidence": "medium",
+    "dof": "twist",
+    "joint_type": "thorax-coxa",
+    "minus": "posterior rotator",
+    "plus": "anterior rotator",
+    "why": "the sternal rotators turn the coxa about its long axis"
+   },
+   {
+    "confidence": "low",
+    "dof": "twist",
+    "joint_type": "trochanter-femur",
+    "minus": null,
+    "plus": "femur reductor",
+    "why": "the model has no trochanter body; the reductor lands on the femur's twist dof, one-sided"
+   },
+   {
+    "confidence": "low",
+    "dof": "adhesion",
+    "joint_type": "pretarsus (long tendon)",
+    "minus": null,
+    "plus": "long tendon",
+    "why": "the long tendon retracts the claws; the model's nearest thing is the claw adhesion actuator, 0..1"
+   }
+  ]
+ },
+ "stage": 2,
+ "summary": {
+  "by_confidence": {
+   "high": 6,
+   "low": 12,
+   "medium": 26
+  },
+  "n_joints": 54,
+  "n_mapped": 44,
+  "n_motor_neurons_used": 328,
+  "n_paired": 28,
+  "n_pools": 66,
+  "n_single": 16,
+  "n_unmapped": 10,
+  "per_leg_side": {
+   "T1L": {
+    "joints": 9,
+    "paired": 6,
+    "single": 2,
+    "unmapped": 1
+   },
+   "T1R": {
+    "joints": 9,
+    "paired": 6,
+    "single": 2,
+    "unmapped": 1
+   },
+   "T2L": {
+    "joints": 9,
+    "paired": 4,
+    "single": 3,
+    "unmapped": 2
+   },
+   "T2R": {
+    "joints": 9,
+    "paired": 4,
+    "single": 3,
+    "unmapped": 2
+   },
+   "T3L": {
+    "joints": 9,
+    "paired": 4,
+    "single": 3,
+    "unmapped": 2
+   },
+   "T3R": {
+    "joints": 9,
+    "paired": 4,
+    "single": 3,
+    "unmapped": 2
+   }
+  }
+ },
+ "unmapped": [
+  {
+   "actuator": "tarsus2_T1_left",
+   "dof": "tendon",
+   "joint": "tarsus2_T1_left",
+   "joint_type": "none",
+   "leg": "T1",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "L"
+  },
+  {
+   "actuator": "tarsus2_T1_right",
+   "dof": "tendon",
+   "joint": "tarsus2_T1_right",
+   "joint_type": "none",
+   "leg": "T1",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "R"
+  },
+  {
+   "actuator": "tarsus2_T2_left",
+   "dof": "tendon",
+   "joint": "tarsus2_T2_left",
+   "joint_type": "none",
+   "leg": "T2",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "L"
+  },
+  {
+   "actuator": "tarsus2_T2_right",
+   "dof": "tendon",
+   "joint": "tarsus2_T2_right",
+   "joint_type": "none",
+   "leg": "T2",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "R"
+  },
+  {
+   "actuator": "tarsus2_T3_left",
+   "dof": "tendon",
+   "joint": "tarsus2_T3_left",
+   "joint_type": "none",
+   "leg": "T3",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "L"
+  },
+  {
+   "actuator": "tarsus2_T3_right",
+   "dof": "tendon",
+   "joint": "tarsus2_T3_right",
+   "joint_type": "none",
+   "leg": "T3",
+   "reason": "no rule maps a 'tendon' dof of 'none'; the connectome names no muscle for it",
+   "side": "R"
+  },
+  {
+   "actuator": "tarsus_T2_left",
+   "dof": "extend",
+   "joint": "tarsus_T2_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T2",
+   "reason": "no flexor or extensor pool for tibia-tarsus on T2L (groups present: none)",
+   "side": "L"
+  },
+  {
+   "actuator": "tarsus_T2_right",
+   "dof": "extend",
+   "joint": "tarsus_T2_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T2",
+   "reason": "no flexor or extensor pool for tibia-tarsus on T2R (groups present: none)",
+   "side": "R"
+  },
+  {
+   "actuator": "tarsus_T3_left",
+   "dof": "extend",
+   "joint": "tarsus_T3_left",
+   "joint_type": "tibia-tarsus",
+   "leg": "T3",
+   "reason": "no flexor or extensor pool for tibia-tarsus on T3L (groups present: none)",
+   "side": "L"
+  },
+  {
+   "actuator": "tarsus_T3_right",
+   "dof": "extend",
+   "joint": "tarsus_T3_right",
+   "joint_type": "tibia-tarsus",
+   "leg": "T3",
+   "reason": "no flexor or extensor pool for tibia-tarsus on T3R (groups present: none)",
+   "side": "R"
+  }
+ ]
+}

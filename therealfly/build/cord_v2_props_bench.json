@@ -1,0 +1,297 @@
+{
+ "what": "timing check of cord/brain_props.py on the real brain, one brain, cuda; 500 steps = 0.10 s of brain time from rest under DNa01 + DNa02 at 150 Hz, no warm-up; not a v2 result, nothing is tuned on it",
+ "when": "2026-09-13T18:17:52",
+ "device": "NVIDIA GeForce RTX 3060",
+ "torch": "2.14.0+cu126",
+ "free_ram_gb_before_load": 17.4,
+ "load_s": 0.53,
+ "seed": 0,
+ "rows": {
+  "parent_stock": {
+   "label": "parent FlyBrainGPU (stock)",
+   "steps": 500,
+   "wall_s": 0.402,
+   "ms_per_step": 0.804,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  },
+  "parent_stock_again": {
+   "label": "parent again (the v control)",
+   "steps": 500,
+   "wall_s": 0.383,
+   "ms_per_step": 0.765,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  },
+  "stock_all_off": {
+   "label": "FlyBrainProps, every switch off",
+   "steps": 500,
+   "wall_s": 0.391,
+   "ms_per_step": 0.781,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  },
+  "A_delay_1.4ms": {
+   "label": "A: delay 1.4 ms (7 steps)",
+   "steps": 500,
+   "wall_s": 0.387,
+   "ms_per_step": 0.774,
+   "spikes_per_sec": 6372470.0,
+   "neurons_fired": 49125,
+   "dn_hz": {
+    "DNa01": [
+     300.0,
+     240.0
+    ],
+    "DNa02": [
+     230.0,
+     300.0
+    ],
+    "MDN": [
+     30.0,
+     20.0,
+     30.0,
+     20.0
+    ],
+    "DNp09": [
+     20.0,
+     20.0
+    ]
+   }
+  },
+  "C_depress_0.78_893ms": {
+   "label": "C: depress f=0.78 tau=893 ms",
+   "steps": 500,
+   "wall_s": 0.399,
+   "ms_per_step": 0.797,
+   "spikes_per_sec": 854620.0,
+   "neurons_fired": 34884,
+   "dn_hz": {
+    "DNa01": [
+     160.0,
+     160.0
+    ],
+    "DNa02": [
+     120.0,
+     150.0
+    ],
+    "MDN": [
+     20.0,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "DNp09": [
+     10.0,
+     20.0
+    ]
+   }
+  },
+  "B_adapt_TIMING_ONLY": {
+   "label": "B: adapt b=1 mV tau=100 ms (timing only)",
+   "steps": 500,
+   "wall_s": 0.397,
+   "ms_per_step": 0.794,
+   "spikes_per_sec": 7944010.0,
+   "neurons_fired": 49491,
+   "dn_hz": {
+    "DNa01": [
+     310.0,
+     200.0
+    ],
+    "DNa02": [
+     250.0,
+     380.0
+    ],
+    "MDN": [
+     90.0,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "DNp09": [
+     430.0,
+     110.0
+    ]
+   },
+   "note": "placeholder parameters, not from the literature; B is dropped from v2 (PROTOCOL_V2.md 3.B); this row times the code path only"
+  },
+  "A_delay_0": {
+   "label": "A with d = 0 (identity check)",
+   "steps": 500,
+   "wall_s": 0.385,
+   "ms_per_step": 0.77,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  },
+  "C_f_1": {
+   "label": "C with f = 1 (identity check)",
+   "steps": 500,
+   "wall_s": 0.401,
+   "ms_per_step": 0.802,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  },
+  "B_b_0": {
+   "label": "B with b = 0 (identity check)",
+   "steps": 500,
+   "wall_s": 0.388,
+   "ms_per_step": 0.777,
+   "spikes_per_sec": 8987730.0,
+   "neurons_fired": 47087,
+   "dn_hz": {
+    "DNa01": [
+     210.0,
+     240.0
+    ],
+    "DNa02": [
+     440.0,
+     390.0
+    ],
+    "MDN": [
+     440.0,
+     440.0,
+     410.0,
+     70.0
+    ],
+    "DNp09": [
+     30.0,
+     40.0
+    ]
+   }
+  }
+ },
+ "identity": {
+  "parent_vs_itself": {
+   "spikes_equal_every_step": true,
+   "refr_equal": true,
+   "v_neurons_differing": 316,
+   "v_max_abs_diff_mv": 0.00048828125
+  },
+  "all_off_vs_parent": {
+   "spikes_equal_every_step": true,
+   "refr_equal": true,
+   "v_neurons_differing": 302,
+   "v_max_abs_diff_mv": 0.0009765625
+  },
+  "delay_0_vs_parent": {
+   "spikes_equal_every_step": true,
+   "refr_equal": true,
+   "v_neurons_differing": 292,
+   "v_max_abs_diff_mv": 0.0009765625
+  },
+  "f_1_vs_parent": {
+   "spikes_equal_every_step": true,
+   "refr_equal": true,
+   "v_neurons_differing": 324,
+   "v_max_abs_diff_mv": 0.0009765625
+  },
+  "b_0_vs_parent": {
+   "spikes_equal_every_step": true,
+   "refr_equal": true,
+   "v_neurons_differing": 292,
+   "v_max_abs_diff_mv": 0.0009765625
+  },
+  "note": "spikes and refr are the model's decisions and must agree; v is summed by cuSPARSE in float32 in a run-dependent order, so even the parent against itself differs in the last bits (the control row)"
+ }
+}

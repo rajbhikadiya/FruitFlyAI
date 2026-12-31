@@ -1,0 +1,26 @@
+# The body environment, exact versions installed on 2026-09-13 into a uv-made
+# Python 3.12.14 venv (.venv312), because dm_control's dependencies (labmaze,
+# dm-tree) ship no CPython 3.14 wheels and need Bazel to build:
+#
+#   py -m pip install uv
+#   py -m uv venv --python 3.12 .venv312
+#   py -m uv pip install --python .venv312/Scripts/python.exe -r requirements-body-py312.txt
+#
+# This interpreter runs body/render_once.py, body/mujoco_body.py, body/openloop.py and
+# tests/test_body.py + tests/test_mujoco_body.py. It has no pandas or pyarrow, so
+# stage 0 and stage 1 run under the 3.14 interpreter (requirements.txt).
+mujoco==3.13.0
+dm-control==1.0.46
+dm-env==1.6
+dm-tree==0.1.10
+labmaze==1.0.6
+flybody @ git+https://github.com/TuragaLab/flybody.git@d015e9bfe441bd90ae431bac24c55cb74bdbce26
+numpy==1.26.4
+scipy==1.17.1
+pillow==12.3.0
+h5py==3.16.0
+mediapy==1.2.7
+imageio==2.37.4
+imageio-ffmpeg==0.6.0
+matplotlib==3.11.2
+pytest==9.1.1
